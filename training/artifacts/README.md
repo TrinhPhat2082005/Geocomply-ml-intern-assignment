@@ -30,4 +30,6 @@ Các artifact dùng cùng protocol trong `training/evaluation_protocol.json`: 5 
 
 **Chạy và kiểm tra:** xem [README tổng](../../README.md). `python training/verify_artifacts.py` kiểm tra artifact training; `make test` kiểm tra pipeline và feature extractor. Chỉ dùng `--resume` khi đã có checkpoint tương ứng.
 
+Test của feature extractor nằm trong [`training/tests/`](../tests/), chạy riêng bằng `python -m unittest discover -s training/tests -p "test_*.py" -v` từ gốc repo. Test pipeline/HTTP nằm trong `pipeline/test/`.
+
 Các thay đổi bố cục chỉ cập nhật đường dẫn; không train lại model hoặc tính lại feature/score đã lưu.

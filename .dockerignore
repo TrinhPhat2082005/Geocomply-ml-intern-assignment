@@ -11,6 +11,8 @@ preprocess
 training/*
 !training/checkpoint_4_pipeline/
 !training/checkpoint_4_pipeline/**
+!training/tests/
+!training/tests/**
 documents
 data/*
 !data/stream_sessions.csv

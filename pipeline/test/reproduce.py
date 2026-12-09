@@ -25,7 +25,7 @@ def main(argv=None):
     for name in ('pipeline/src','pipeline/test','utils','training/checkpoint_4_pipeline'):
         shutil.copytree(root/name, export/name, ignore=ignored)
     files = ('pipeline/config.json','pipeline/Dockerfile','pipeline/README.md','requirements.txt',
-             'Makefile','docker.yml','.dockerignore','README.md','tests/test_filter.py',
+             'Makefile','docker.yml','.dockerignore','README.md','training/tests/test_filter.py',
              'data/stream_sessions.csv','data/sessions_train.csv','evaluation/README.md')
     for name in files:
         target = export/name

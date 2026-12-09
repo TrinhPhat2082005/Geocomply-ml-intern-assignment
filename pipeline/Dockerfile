@@ -9,7 +9,7 @@ COPY requirements.txt /app/requirements.txt
 RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY pipeline /app/pipeline
 COPY utils /app/utils
-COPY tests/test_filter.py /app/tests/test_filter.py
+COPY training/tests/test_filter.py /app/training/tests/test_filter.py
 COPY training/checkpoint_4_pipeline /app/training/checkpoint_4_pipeline
 COPY data/stream_sessions.csv data/sessions_train.csv /app/data/
 RUN mkdir -p /output

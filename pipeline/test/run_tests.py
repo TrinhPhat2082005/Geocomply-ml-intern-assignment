@@ -37,7 +37,7 @@ def main(argv=None):
     started = time.perf_counter()
     loader = unittest.TestLoader()
     suite = unittest.TestSuite([loader.discover('pipeline/test', pattern='test_*.py'),
-                               unittest.TestLoader().discover('tests', pattern='test_filter.py')])
+                               unittest.TestLoader().discover('training/tests', pattern='test_filter.py')])
     result = unittest.TextTestRunner(verbosity=2, resultclass=CaseResults).run(suite)
     summary = {'passed': result.wasSuccessful(), 'tests': result.testsRun,
                'elapsed_seconds': time.perf_counter() - started, 'test_cases': result.cases,

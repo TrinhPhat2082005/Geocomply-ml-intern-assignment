@@ -13,7 +13,7 @@ from utils.filter import (
     SessionFeatureExtractor, parse_sensor_payload,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def training_rows():

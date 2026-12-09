@@ -5,24 +5,36 @@ Nhận từng session, tạo 67 feature và chấm điểm bằng Random Forest 
 ## Cấu trúc repository
 
 ```text
-data/                            CSV gốc và các lần chia train/val/test
-preprocess/feature_engineering.ipynb
-utils/filter.py                  Logic trích xuất 67 feature dùng chung
-training/
-  training.ipynb                 Đánh giá model và refit bản triển khai
-  data_exploration.ipynb         Khảo sát account, dữ liệu và thời gian RF
-  checkpoint_4_pipeline/         RF + preprocessing + defaults + threshold
-  artifacts/                    Model/score/metric của 5 lần chia account
-pipeline/
-  config.json                   Chọn model, kiểm hash và ngưỡng
-  src/                          Source, queue, worker RF, output và checkpoint
-  test/                         Clock ảo và regression/fault tests
-tests/test_filter.py             Kiểm tra feature extractor
-evaluation/                     Output và báo cáo được tạo khi chạy
-requirements.txt                Một bộ dependency đã pin cho toàn dự án
-Makefile                        Cài đặt, clock ảo, HTTP demo và Compose
-docker.yml                      Hai container inference/replay và các tool riêng
-PLAN.md                         Thiết kế và quyết định xử lý dữ liệu
+Geocomply-ml-intern-assignment/
+├── data/                                  # Dữ liệu gốc và dữ liệu đã chia
+│   ├── sessions_train.csv
+│   ├── stream_sessions.csv
+│   ├── splited/                           # CSV train/validation/test từng vòng
+│   └── splits/                            # Danh sách account trong từng phần
+├── preprocess/
+│   └── feature_engineering.ipynb          # Khảo sát và thiết kế feature
+├── utils/
+│   └── filter.py                          # Trích xuất 67 feature dùng chung
+├── training/
+│   ├── training.ipynb                     # Đánh giá model và refit bản triển khai
+│   ├── data_exploration.ipynb             # Khảo sát account, dữ liệu và timing RF
+│   ├── checkpoint_4_pipeline/             # RF, preprocessing, defaults, threshold
+│   ├── artifacts/                         # Model, score và metric 5 lần chia
+│   └── tests/
+│       └── test_filter.py                 # Kiểm tra feature extractor
+├── pipeline/
+│   ├── config.json                        # Chọn model, kiểm hash và ngưỡng
+│   ├── Dockerfile                         # Đóng gói môi trường và model
+│   ├── src/                               # Source, queue, worker RF, HTTP, sink
+│   └── test/                              # Clock ảo, HTTP demo, test pipeline
+├── evaluation/                            # Output tạo khi chạy, không lưu Git
+│   ├── output_clock_ao/                   # Kết quả clock ảo toàn file
+│   └── output_replay/                     # Kết quả HTTP replay
+├── requirements.txt                       # Dependency chung đã pin phiên bản
+├── Makefile                               # Cài đặt, kiểm thử và chạy demo
+├── docker.yml                             # Hai container inference/replay
+├── PLAN.md                                # Thiết kế và quyết định xử lý dữ liệu
+└── README.md                              # Hướng dẫn chung
 ```
 
 ## How to run
@@ -71,6 +83,8 @@ python -m pipeline.test.evaluate --mode clock
 Windows PowerShell: tạo môi trường bằng `py -3.12 -m venv .venv`, rồi dùng `.\.venv\Scripts\python.exe` thay `python`; không bắt buộc activate môi trường. Ví dụ `.\.venv\Scripts\python.exe -m pipeline.test.run_tests`.
 
 Nếu dùng Make: sau khi activate, chạy `make install`, `make test`, `make clock`. `make reproduce` kiểm tra bản export tối thiểu ở thư mục mới, dùng interpreter/dependency hiện có. Notebook chỉ phục vụ khảo sát/training; không cần mở notebook để inference.
+
+`training/tests/` chứa 7 test của feature extractor; `pipeline/test/` chứa 27 test của pipeline và HTTP. `make test` chạy cả 34 test. Chạy riêng phần training bằng `python -m unittest discover -s training/tests -p "test_*.py" -v`.
 
 ## Kiến trúc pipeline
 
