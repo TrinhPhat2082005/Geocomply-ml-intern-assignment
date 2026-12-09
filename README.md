@@ -214,20 +214,21 @@ Các lệnh Python lưu output tại **cùng các đường dẫn `evaluation/` 
 ## Pipeline
 
 ```text
-                                                               ┌────────────────┐
-                                                               │ Model artifact │
-                                                               │ (load once)    │
-                                                               └────────┬───────┘
-                                                                        ▼
-┌────────────────┐   ┌────────────────┐   ┌────────────────┐   ┌────────────────┐   ┌────────────────┐
-│ Session in     │──▶│ Bounded queue  │──▶│ Features       │──▶│ RF model       │──▶│ Sink           │
-│ (file / HTTP)  │   │ (RAM · 1024)   │   │ 67 · defaults  │   │ score + label  │   │ fsync + ckpt   │
-└────────────────┘   └────────┬───────┘   └────────┬───────┘   └────────────────┘   └────────┬───────┘
-                              │ full               │ unrecoverable                           │
-                              ▼                    ▼                                         ▼
-                        ┌──────────────────────────────────┐                           scores.jsonl
-                        │ errors.jsonl                     │
-                        └──────────────────────────────────┘
+                                                               +----------------+
+                                                               | Model artifact |
+                                                               | (load once)    |
+                                                               +----------------+
+                                                                        |
+                                                                        v
++----------------+   +----------------+   +----------------+   +----------------+   +----------------+
+| Session in     |-->| Bounded queue  |-->| Features       |-->| RF model       |-->| Sink           |
+| (file / HTTP)  |   | (RAM, 1024)    |   | 67, defaults   |   | score + label  |   | fsync + ckpt   |
++----------------+   +----------------+   +----------------+   +----------------+   +----------------+
+                              | full               | unrecoverable                           |
+                              v                    v                                         v
+                        +----------------------------------+                           scores.jsonl
+                        | errors.jsonl                     |
+                        +----------------------------------+
 ```
 
 Một worker giữ RF trong bộ nhớ và xử lý ngay từng flow qua queue giới hạn. Flow không vào được queue được lưu riêng với `type_error=queue_full`; flow lỗi không phục hồi được dùng `Can_not_detect`. Các flow khác tiếp tục được xử lý. Model/config/nguồn hoặc nơi lưu trữ lỗi nghiêm trọng được báo thành lỗi vận hành.
