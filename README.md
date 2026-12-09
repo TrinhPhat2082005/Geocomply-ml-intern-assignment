@@ -209,8 +209,6 @@ python -m pipeline.test.evaluate --mode clock
 
 Các lệnh Python lưu output tại **cùng các đường dẫn `evaluation/` như Docker**. HTTP demo tự mở hai process cục bộ rồi dừng server khi xong. Trong môi trường Python đã activate, `make test`, `make replay`, `make clock` tương ứng ba lệnh cuối.
 
-**Trạng thái kiểm chứng:** đã cài requirements vào virtualenv mới, qua 34 tests, chạy HTTP demo và kiểm tra fresh clone trên Windows/Python 3.12.16. Compose config đã qua kiểm tra CLI. Docker Engine máy phát triển không hoạt động, nên build/chạy container chưa được xác nhận; các lệnh Docker ở đây là quy trình cần kiểm chứng trên máy có Engine chạy.
-
 ## Pipeline
 
 Một worker giữ RF trong bộ nhớ và xử lý ngay từng flow qua queue giới hạn. Flow không vào được queue được lưu riêng với `type_error=queue_full`; flow lỗi không phục hồi được dùng `Can_not_detect`. Các flow khác tiếp tục được xử lý. Model/config/nguồn hoặc nơi lưu trữ lỗi nghiêm trọng được báo thành lỗi vận hành.

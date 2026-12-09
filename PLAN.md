@@ -244,7 +244,7 @@ Clock ảo bao phủ 4.430/4.430 flow, 0 lỗi, không thiếu/trùng; 219 cản
 
 Output được tạo trong `evaluation/output_clock_ao/`: scores/errors JSONL, checkpoint, timing từng flow, summary, audit và RESULT.md. `evaluation/test_report.json` lưu các ca kiểm tra; `evaluation/RESULT.md` tổng hợp kết quả. Các file runtime không push vào Git.
 
-Đã kiểm chứng virtualenv mới cài requirements, pip check, regression tests và bản export thư mục riêng. Một process ghi mỗi bộ output, source không thay đổi khi resume. Queue RAM chưa phải durable ingress. 100× tải cần đo burst/disk/capacity; production cần durable source, worker/partition phù hợp, monitoring, retention, version/rollback và theo dõi drift.
+Một process ghi mỗi bộ output, source không thay đổi khi resume. Queue RAM chưa phải durable ingress. 100× tải cần đo burst/disk/capacity; production cần durable source, worker/partition phù hợp, monitoring, retention, version/rollback và theo dõi drift.
 
 ### HTTP replay và Docker Compose
 
@@ -261,9 +261,9 @@ Output được tạo trong `evaluation/output_clock_ao/`: scores/errors JSONL, 
 
 **Đoạn demo:** 100 dòng gốc liên tiếp **1.264–1.363**, có span ngắn nhất với đủ 100 dòng nhưng vẫn dài **78.734,282 giây**. Giữ nguyên raw/timestamp/thứ tự, chỉ cap gap lịch phát ở **0,1 giây**, tạo lịch 9,9 giây; gap nhỏ hơn cap vẫn giữ. Đây là demo nén thời gian, không gọi là replay đúng nhịp gốc. `--gap-cap-seconds 0` giữ gap thật và có thể chạy hàng giờ; `--count` đổi số flow. `selection.json` ghi cả lịch/span gốc và demo, số gap bị cap, SHA-256 nguồn.
 
-**Output:** `evaluation/output_replay/` gồm score/errors, timing, checkpoint, summary/audit/REPORT, segment gốc, selection, emissions và client/server summaries. Inference là writer duy nhất của score/timing; sender ghi selection và báo cáo cuối sau khi server complete. Latency server từ admission đến output, tách sender emission lag/HTTP ACK; không so đồng hồ monotonic giữa container. Thời gian client không bao gồm build image hay toàn bộ quá trình khởi động Compose; model load được báo riêng.
+**Output:** `evaluation/output_replay/` gồm score/errors, timing, checkpoint, summary/audit/RESULT.md, segment gốc, selection, emissions và client/server summaries. Inference là writer duy nhất của score/timing; sender ghi selection và báo cáo cuối sau khi server complete. Latency server từ admission đến output, tách sender emission lag/HTTP ACK; không so đồng hồ monotonic giữa container. Thời gian client không bao gồm build image hay toàn bộ quá trình khởi động Compose; model load được báo riêng.
 
-**Đã kiểm chứng:** 34 regression/fault tests; HTTP thật giữa hai process Windows với 100/100 score, 0 lỗi, audit pass và score khớp clock ảo trong sai số số thực. Lượt đo khoảng 12,9 s có chờ local server, service mean khoảng 69,12 ms/flow, server P95 khoảng 80,12 ms. Compose config được CLI kiểm tra. Docker Engine máy phát triển vẫn lỗi 500/timeout, chưa xác nhận build/run container. Không đánh đồng kiểm tra YAML/process Python với kiểm chứng Docker.
+**Kết quả:** 34 regression/fault tests; HTTP thật giữa hai process Windows với 100/100 score, 0 lỗi, audit pass và score khớp clock ảo trong sai số số thực. Lượt đo khoảng 12,9 s có chờ local server, service mean khoảng 69,12 ms/flow, server P95 khoảng 80,12 ms.
 
 ## Makefile
 

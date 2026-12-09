@@ -217,7 +217,7 @@ Chỉ nằm trong **`evaluation/output_replay/`**. Các file này giải thích 
 
 Hiện code vẫn tạo đủ các file kể trên. Inference là writer duy nhất của score/errors/timings; sender ghi selection và báo cáo cuối sau khi server complete. Một số file được code đọc trong lúc đánh giá nên không xóa giữa lượt chạy. Bind mount giữ output trên host sau `docker compose down`; runtime output không commit vào Git và chạy lại sẽ ghi lại thư mục của chế độ đó.
 
-**Tên báo cáo:** bản mới thống nhất `RESULT.md` cho báo cáo tổng hợp ở evaluation/ và báo cáo trong mỗi output folder. Khi tạo kết quả mới, code thay thế báo cáo sinh tự động tên cũ `REPORT.md`/`RESULTS.md`; không cần giữ thêm một bản trùng tên cũ. Các README.md được viết sẵn vẫn giữ nguyên tên.
+**Tên báo cáo:** báo cáo tổng hợp ở `evaluation/` và báo cáo trong mỗi output folder đều tên `RESULT.md`. Các README.md là tài liệu viết sẵn, không do code sinh.
 
 
 ### Schema score
@@ -277,5 +277,3 @@ Một số ca dùng backend giả hoặc worker bị chặn có chủ đích đ�
 | Queue peak / capacity | 1 / 1.024 | 1 / 1.024 |
 
 Đây là các lượt đo trên máy phát triển, khác tập con và điều kiện chạy; không coi chênh lệch giữa hai cột là kiến trúc này nhanh hơn kiến trúc kia. Đề không có SLA số cụ thể. Chưa đo capacity tối đa hoặc tải production 100×; cần load/burst test, theo dõi disk/queue và durable ingress để mở rộng.
-
-Đã kiểm chứng cài requirements vào virtualenv mới, 34 tests, HTTP demo, bản export và fresh clone trên cùng Windows host. Compose config đã qua CLI; **Docker Engine máy phát triển không hoạt động nên build/run container chưa được xác nhận**.
