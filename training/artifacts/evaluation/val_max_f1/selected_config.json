@@ -1,0 +1,23 @@
+{
+  "model": "RF",
+  "candidate": "simple",
+  "params": {
+    "max_depth": 8,
+    "min_samples_leaf": 5
+  },
+  "selection_metric": "mean_test_F1_across_5_rounds",
+  "cv_metrics_mean": {
+    "ACC": 0.9788313408249625,
+    "F1": 0.8381652935147349,
+    "FPR": 0.013979805711163692,
+    "Recall_attack": 0.8702573539421486
+  },
+  "cv_metrics_std": {
+    "ACC": 0.012388191036985335,
+    "F1": 0.08817821475501783,
+    "FPR": 0.013172970717253946,
+    "Recall_attack": 0.1027739959850988
+  },
+  "independent_final_test_available": false,
+  "status": "selected_by_mean_test_F1"
+}

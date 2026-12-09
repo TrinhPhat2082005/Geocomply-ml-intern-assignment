@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "threshold_evaluations": 90,
+  "model_files_unchanged": 45,
+  "accepted_artifacts_and_planning_files_unchanged": true,
+  "test_metrics_checked_against_sklearn": true,
+  "safe_threshold_not_lower_than_train_reference": true,
+  "safe_FP_and_TP_not_higher_than_train_reference_on_each_fixed_test": true,
+  "independent_account_resampling_checks": 900,
+  "bootstrap_seeds_and_both_threshold_formulas_verified": true,
+  "means_and_sample_standard_deviations_verified": true
+}

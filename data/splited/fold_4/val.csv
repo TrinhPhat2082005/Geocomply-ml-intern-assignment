@@ -1,0 +1,1 @@
+session_id,account_id,event_ts,sensor_payload,granted_permissions,client_ua,handshake_ms,retry_count,sensor_consistency,session_duration_s,scan_duration_ms,visible_network_count,battery_level,storage_free_ratio,ram_used_ratio,process_count,step_ratio,hour_of_day,connection_type,os_family,app_build_channel,noise_a,noise_b,noise_c,label

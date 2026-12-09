@@ -1,0 +1,5 @@
+* -text
+*.joblib binary
+*.ubj binary
+*.npz binary
+**/preprocessing.json -text

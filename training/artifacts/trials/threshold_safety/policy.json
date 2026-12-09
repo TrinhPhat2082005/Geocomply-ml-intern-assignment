@@ -1,0 +1,48 @@
+{
+  "status": "trial",
+  "models_retrained": false,
+  "p_fpr": 0.995,
+  "nominal_FPR": 0.005,
+  "n_bootstrap": 1000,
+  "bootstrap_percentile": 0.9,
+  "seed": 42,
+  "bootstrap": "resample 14 validation accounts with replacement; pool all benign rows from every drawn account",
+  "same_bootstrap_draws_for_all_models_in_round": true,
+  "methods": {
+    "val_quantile_0p995": "Q_0.995(benign validation scores)",
+    "safe_account_bootstrap_q90": "max(Q_0.995(benign train), Q_0.90(1000 account-bootstrap validation quantiles))"
+  },
+  "quantile_method": "linear",
+  "prediction_rule": "score >= threshold",
+  "metrics": [
+    "ACC",
+    "F1",
+    "FPR",
+    "Recall_attack"
+  ],
+  "aggregation": "mean and sample std (ddof=1) over five account splits",
+  "bootstrap_bound_is_not_a_formal_unseen_account_FPR_guarantee": true,
+  "independent_final_test_available": false,
+  "accepted_protocol_unchanged": true,
+  "input_sha256": {
+    "training/artifacts/evaluation/val_max_f1/evaluation_predictions.csv": "fb8079755ceb6b5d159505ed0e38062b940ccf86d92e5ec00a53c375637f3587",
+    "training/artifacts/splits/membership.csv": "0cebf979eee758c500cc86331e4d1284256a6ea3da26fa6f7020c6ab22358431",
+    "training/artifacts/evaluation/val_max_f1/summary.csv": "cf95c2d2029da3ff54c75269d2f80f5fbc0bf4a2615eacffff05c2b5e7352515",
+    "training/artifacts/evaluation/train_quantile/summary.csv": "32c36270c3f6cbc9262d9c1096981d1f285c91aa21178d670c029ba6d3dc1d77",
+    "training/artifacts/models/manifest.json": "6aaea77a2331571f7c6a6e8ea246a182cefbbef80daa028ad606c16a6dce3215",
+    "training/evaluation_protocol.json": "7864ed9c7d8f5c69493438c20d1cd20fd9adb150b81aad5816818ac84360ef45",
+    "PLAN.md": "9fb9243a3ad920d6a4601cee5b97ca9ecdfdcb2a5be7b7b6ad3a74cb6098052a",
+    "current_state.md": "38fe35feb99cbd41a07340022246ee33c9b0b8939059c78e188528dac20eb882",
+    "CHECKLIST.md": "0e34f4db16b28c3e0f67d95562268926aea478bea9b6af9efba53fe95b8e4d99",
+    "training/artifacts/scores/fold_1/validation_scores.npz": "7048d8199f08d5a0ca76170c4d623db612ec96738df4722b72c90fa2b1710102",
+    "training/artifacts/scores/fold_2/validation_scores.npz": "10d707f86fb263bce55d98db6fa8a65925a30dbd2e829e19fbdfa66b75131052",
+    "training/artifacts/scores/fold_3/validation_scores.npz": "22935d24a531cd91b04c5ffa1c54fde0f3468a21a13f1b69ea3942a98eca6e87",
+    "training/artifacts/scores/fold_4/validation_scores.npz": "54dfeac459b2d5d4b2c441a85fa973c39ecdf785b84e30893926194b42480379",
+    "training/artifacts/scores/fold_5/validation_scores.npz": "450ce1d800da7cce81dac2d9ae55c0a2f2d4f906bdbdd8b0239b4bc549d51c78",
+    "training/artifacts/scores/fold_1/train_scores.npz": "d03c12bc3a5fec96ba43321f92b01bd976fcc0026429d207b6b9401d89ef3dba",
+    "training/artifacts/scores/fold_2/train_scores.npz": "8700e62d98efb2587f63d0728ce03433455391b68fe6728b826115023ee58b0b",
+    "training/artifacts/scores/fold_3/train_scores.npz": "05434470a753211a92d687643e89472f635d1a42d45a87bcdb8c5f95b4dae57a",
+    "training/artifacts/scores/fold_4/train_scores.npz": "8fb6403e2ca5105f073f232b3937b209dd42ff78906bf30233488e61382e4f06",
+    "training/artifacts/scores/fold_5/train_scores.npz": "98dbc8d7a4052006d9bb4c90f82a4df1c44d891ebfeb1e55e93e73a1a99420f4"
+  }
+}

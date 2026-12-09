@@ -1,0 +1,43 @@
+{
+  "selected_accounts": [
+    "acct_0014",
+    "acct_0016",
+    "acct_0019",
+    "acct_0037",
+    "acct_0072",
+    "acct_0073",
+    "acct_0108",
+    "acct_0123",
+    "acct_0131",
+    "acct_0149"
+  ],
+  "eligible_accounts": 132,
+  "selection": "uniform random from benign-dominant accounts with >=80 benign rows; seed=42",
+  "samples_per_account": 80,
+  "samples": 800,
+  "only_label": 0,
+  "account_seed": 42,
+  "tsne_seed": 42,
+  "perplexity": 30,
+  "iterations": 1500,
+  "source_feature_count": 67,
+  "encoded_dimensions": 74,
+  "geometry": "standardized continuous; binary 0/1 unchanged; categorical one-hot; account ID excluded",
+  "scaling_for_visualization_only": true,
+  "model_retrained": false,
+  "same_account_kNN_rate_original_space": 0.43791666666666673,
+  "k": 15,
+  "permuted_account_baseline_mean": 0.09866625000000001,
+  "permuted_account_baseline_std": 0.003061115541279534,
+  "tsne_trustworthiness": 0.8111930501930502,
+  "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "preprocessing_file": "training/artifacts/preprocessing/fold_1/preprocessing.json",
+  "preprocessing_sha256": "63fed9331f962c95a7968241b35cf7ba482c54b380f06e8204e6ad8313cf096d",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "interpretation_limit": "descriptive sample of ten accounts; clustering alone does not prove cause of model false positives"
+}

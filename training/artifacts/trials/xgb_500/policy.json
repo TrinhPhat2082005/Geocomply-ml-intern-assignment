@@ -1,0 +1,57 @@
+{
+  "status": "trial",
+  "model": "XGBoost",
+  "candidate": "simple",
+  "only_changed_hyperparameter": {
+    "n_estimators": [
+      300,
+      500
+    ]
+  },
+  "same_five_account_splits": true,
+  "no_early_stopping": true,
+  "threshold_methods": [
+    "validation_max_F1",
+    "train_quantile_0p995"
+  ],
+  "metric_aggregation": "mean and sample std (ddof=1)",
+  "accepted_protocol_unchanged": true,
+  "input_sha256": {
+    "data/sessions_train.csv": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+    "data/splits/account_repeated_811_v3.csv": "e66b985357f72c008a864734821a0a95495dad73c769a5f7bcc7b9521df6fe32",
+    "utils/filter.py": "5839d995317315543434cb69f405dab1e5f135ad370d304c9e54525152f35dc2",
+    "training/evaluation_protocol.json": "7864ed9c7d8f5c69493438c20d1cd20fd9adb150b81aad5816818ac84360ef45",
+    "PLAN.md": "9fb9243a3ad920d6a4601cee5b97ca9ecdfdcb2a5be7b7b6ad3a74cb6098052a",
+    "current_state.md": "38fe35feb99cbd41a07340022246ee33c9b0b8939059c78e188528dac20eb882",
+    "CHECKLIST.md": "0e34f4db16b28c3e0f67d95562268926aea478bea9b6af9efba53fe95b8e4d99",
+    "training/artifacts/evaluation/val_max_f1/evaluation_predictions.csv": "fb8079755ceb6b5d159505ed0e38062b940ccf86d92e5ec00a53c375637f3587",
+    "training/artifacts/evaluation/val_max_f1/summary.csv": "cf95c2d2029da3ff54c75269d2f80f5fbc0bf4a2615eacffff05c2b5e7352515",
+    "training/artifacts/evaluation/train_quantile/summary.csv": "32c36270c3f6cbc9262d9c1096981d1f285c91aa21178d670c029ba6d3dc1d77",
+    "training/artifacts/models/fold_1/xgboost_simple.ubj": "61105b1fe8e47559a21e2e578ed9bf49e65e84590047546fb5dcdd838b32e002",
+    "training/artifacts/preprocessing/fold_1/preprocessing.json": "63fed9331f962c95a7968241b35cf7ba482c54b380f06e8204e6ad8313cf096d",
+    "training/artifacts/scores/fold_1/train_scores.npz": "d03c12bc3a5fec96ba43321f92b01bd976fcc0026429d207b6b9401d89ef3dba",
+    "training/artifacts/scores/fold_1/validation_scores.npz": "7048d8199f08d5a0ca76170c4d623db612ec96738df4722b72c90fa2b1710102",
+    "training/artifacts/models/fold_2/xgboost_simple.ubj": "ecde35f325bee80cf7a2afce78f35e3b724926004fe25c3fb048000d4c52b4ab",
+    "training/artifacts/preprocessing/fold_2/preprocessing.json": "6fd590a18883640f81c87b9a11b14c913a3b33ce492d1397396a91c427f0fd22",
+    "training/artifacts/scores/fold_2/train_scores.npz": "8700e62d98efb2587f63d0728ce03433455391b68fe6728b826115023ee58b0b",
+    "training/artifacts/scores/fold_2/validation_scores.npz": "10d707f86fb263bce55d98db6fa8a65925a30dbd2e829e19fbdfa66b75131052",
+    "training/artifacts/models/fold_3/xgboost_simple.ubj": "ff90d2bd81a0b5f8291be7d6f1ce14abcdcdd8a7ecb8689f1e742e46cd3e159a",
+    "training/artifacts/preprocessing/fold_3/preprocessing.json": "640a64b6d3769fd03aba103fc47b9f1a53360e47efa6f00092d4b6937fe85f67",
+    "training/artifacts/scores/fold_3/train_scores.npz": "05434470a753211a92d687643e89472f635d1a42d45a87bcdb8c5f95b4dae57a",
+    "training/artifacts/scores/fold_3/validation_scores.npz": "22935d24a531cd91b04c5ffa1c54fde0f3468a21a13f1b69ea3942a98eca6e87",
+    "training/artifacts/models/fold_4/xgboost_simple.ubj": "63c37c1feaa7f2430880b8d6301ef5906bad6883f08b9c7829a7eb6bfc2389cf",
+    "training/artifacts/preprocessing/fold_4/preprocessing.json": "e86ba3b0fd93558e90f5c4fa3747fe38c1872d3a432c08e57151cb5274c09ca2",
+    "training/artifacts/scores/fold_4/train_scores.npz": "8fb6403e2ca5105f073f232b3937b209dd42ff78906bf30233488e61382e4f06",
+    "training/artifacts/scores/fold_4/validation_scores.npz": "54dfeac459b2d5d4b2c441a85fa973c39ecdf785b84e30893926194b42480379",
+    "training/artifacts/models/fold_5/xgboost_simple.ubj": "0a5cea6bd1f74a7fe0c06ce206b17ef0cc9588b124c4e8a30b43297250923ec6",
+    "training/artifacts/preprocessing/fold_5/preprocessing.json": "ceada35696bc94ee0b7fbc19f8fdf9acb5ebfbedde8a784df651e841a028aa3e",
+    "training/artifacts/scores/fold_5/train_scores.npz": "98dbc8d7a4052006d9bb4c90f82a4df1c44d891ebfeb1e55e93e73a1a99420f4",
+    "training/artifacts/scores/fold_5/validation_scores.npz": "450ce1d800da7cce81dac2d9ae55c0a2f2d4f906bdbdd8b0239b4bc549d51c78"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  }
+}

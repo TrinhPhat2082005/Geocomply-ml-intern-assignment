@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "fitted_models_explained": 20,
+  "configurations": 4,
+  "sampled_test_rows_per_configuration": 1000,
+  "features": 67,
+  "shared_test_samples_verified": true,
+  "positive_class_additivity_verified": true,
+  "original_cached_model_predictions_matched": true,
+  "RF_onehot_to_source_feature_mapping_verified": true,
+  "importance_normalization_and_round_std_verified": true,
+  "model_input_hashes_unchanged": true
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "saved_models": 45,
+  "model_hashes_verified": true,
+  "thresholds_match_saved_train_scores": true,
+  "old_validation_test_score_parity": true,
+  "model_round_trip_checked_during_refit": true,
+  "notebook_persistence_helper_checked_with_all_three_model_types": true,
+  "maximum_reconstruction_score_difference": 3.3306690738754696e-16
+}

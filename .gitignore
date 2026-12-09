@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.training_runtime/
+.training_tmp/
+pipeline/output/
+
+# Excluded from the initial training-only submission.
+pipeline/
+*.[mM][dD]
+/Makefile
+/.dockerignore
+/tests/test_pipeline.py

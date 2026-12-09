@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "models_retrained": false,
+  "configurations": [
+    [
+      "RF",
+      "simple",
+      "RF simple"
+    ],
+    [
+      "RF",
+      "flexible",
+      "RF flexible"
+    ],
+    [
+      "RF",
+      "baseline",
+      "RF baseline"
+    ],
+    [
+      "XGBoost",
+      "simple",
+      "XGBoost simple"
+    ]
+  ],
+  "fitted_models_explained": 20,
+  "samples_per_round": 200,
+  "sample_strategy": "same stratified random held-out test rows for all four models in each round",
+  "sample_seed": 42,
+  "source_features": 67,
+  "RF_SHAP": "exact TreeExplainer, tree_path_dependent, positive-class probability; sum one-hot contributions",
+  "XGBoost_SHAP": "native exact Tree SHAP pred_contribs; positive-class raw margin/log odds",
+  "importance": "mean of within-round normalized mean absolute signed-grouped SHAP; std ddof=1",
+  "categorical_beeswarm_colors": "numeric category IDs; color order is not a risk ordering",
+  "thresholds_do_not_change_SHAP": true,
+  "account_ID_not_an_input_feature": true,
+  "additivity_verified": true,
+  "cached_prediction_parity_verified": true,
+  "model_and_accepted_files_unchanged": true,
+  "versions": {
+    "shap": "0.54.1",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2"
+  },
+  "input_sha256": {
+    "training/artifacts/models/fold_1/rf_baseline.joblib": "8eeb7316a15a83e1a202a7300a6aee2bbae32d7e8bd55215eb54c08274e99f24",
+    "training/artifacts/models/fold_1/rf_simple.joblib": "f40f82a622c472490745b41de79fb8bd2772afd450c42ec6192e940fec251554",
+    "training/artifacts/models/fold_1/rf_flexible.joblib": "98a25409ccaee885f3c307439a952f3a59704b51c94869b4c50e4fb909a3d495",
+    "training/artifacts/models/fold_1/xgboost_simple.ubj": "61105b1fe8e47559a21e2e578ed9bf49e65e84590047546fb5dcdd838b32e002",
+    "training/artifacts/models/fold_2/rf_baseline.joblib": "f681e458dea3417320639d90ef2539e27dae028d1fef0661a0ab674ecccb13f8",
+    "training/artifacts/models/fold_2/rf_simple.joblib": "ba4fea96437a3e2f7b44d30c28351c80483e5e87e7df34eeeb931f10256102f4",
+    "training/artifacts/models/fold_2/rf_flexible.joblib": "362ec97f3365d3573e5ec522b759cb5e4cb340081dc9559b09b393ad4f29ab57",
+    "training/artifacts/models/fold_2/xgboost_simple.ubj": "ecde35f325bee80cf7a2afce78f35e3b724926004fe25c3fb048000d4c52b4ab",
+    "training/artifacts/models/fold_3/rf_baseline.joblib": "f14bf7c6995f179d5878894f4f0e3c15ea1ea1c81d293d8dcdfd48a73c8ba5e7",
+    "training/artifacts/models/fold_3/rf_simple.joblib": "216eb7036bfa29880af968f61d179d9d3b02d1388ee299aed4ee1fce3d792382",
+    "training/artifacts/models/fold_3/rf_flexible.joblib": "e6f649c6e46421b5b626c106ba63cf0c2cff9b98cd123c1c9e631608cb98fc1c",
+    "training/artifacts/models/fold_3/xgboost_simple.ubj": "ff90d2bd81a0b5f8291be7d6f1ce14abcdcdd8a7ecb8689f1e742e46cd3e159a",
+    "training/artifacts/models/fold_4/rf_baseline.joblib": "85348f40c720a1d2d1c0be84c04c4e0d38b6ef91b6ca510fcbbf5e4e22365fe5",
+    "training/artifacts/models/fold_4/rf_simple.joblib": "9a0b87049cbd777df0a81dd7f0a067a76a467dee0c6564b7ffd82bb847b71c80",
+    "training/artifacts/models/fold_4/rf_flexible.joblib": "213c5e5dcab799d80d68085ecc61984353d2532a1d71a52f5f9e653a9d7df892",
+    "training/artifacts/models/fold_4/xgboost_simple.ubj": "63c37c1feaa7f2430880b8d6301ef5906bad6883f08b9c7829a7eb6bfc2389cf",
+    "training/artifacts/models/fold_5/rf_baseline.joblib": "fc9832e6e1353cb19b296e2f5f2fa36812b4eec554ea766d6a0e4c2395820f5b",
+    "training/artifacts/models/fold_5/rf_simple.joblib": "11da9bb523664f6e6adf18de2139f95f595999741a7927daae0255af79e63aaa",
+    "training/artifacts/models/fold_5/rf_flexible.joblib": "0b454adf5b14dfa00d4f4293c56583346e8e2871a155f0ac878b4d772d23f989",
+    "training/artifacts/models/fold_5/xgboost_simple.ubj": "0a5cea6bd1f74a7fe0c06ce206b17ef0cc9588b124c4e8a30b43297250923ec6",
+    "data/sessions_train.csv": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+    "data/splits/account_repeated_811_v3.csv": "e66b985357f72c008a864734821a0a95495dad73c769a5f7bcc7b9521df6fe32",
+    "utils/filter.py": "5839d995317315543434cb69f405dab1e5f135ad370d304c9e54525152f35dc2",
+    "training/evaluation_protocol.json": "7864ed9c7d8f5c69493438c20d1cd20fd9adb150b81aad5816818ac84360ef45",
+    "PLAN.md": "9fb9243a3ad920d6a4601cee5b97ca9ecdfdcb2a5be7b7b6ad3a74cb6098052a",
+    "current_state.md": "38fe35feb99cbd41a07340022246ee33c9b0b8939059c78e188528dac20eb882",
+    "CHECKLIST.md": "0e34f4db16b28c3e0f67d95562268926aea478bea9b6af9efba53fe95b8e4d99",
+    "training/artifacts/models/manifest.json": "6aaea77a2331571f7c6a6e8ea246a182cefbbef80daa028ad606c16a6dce3215",
+    "training/artifacts/evaluation/val_max_f1/evaluation_predictions.csv": "fb8079755ceb6b5d159505ed0e38062b940ccf86d92e5ec00a53c375637f3587",
+    "training/artifacts/preprocessing/fold_1/preprocessing.json": "63fed9331f962c95a7968241b35cf7ba482c54b380f06e8204e6ad8313cf096d",
+    "training/artifacts/preprocessing/fold_2/preprocessing.json": "6fd590a18883640f81c87b9a11b14c913a3b33ce492d1397396a91c427f0fd22",
+    "training/artifacts/preprocessing/fold_3/preprocessing.json": "640a64b6d3769fd03aba103fc47b9f1a53360e47efa6f00092d4b6937fe85f67",
+    "training/artifacts/preprocessing/fold_4/preprocessing.json": "e86ba3b0fd93558e90f5c4fa3747fe38c1872d3a432c08e57151cb5274c09ca2",
+    "training/artifacts/preprocessing/fold_5/preprocessing.json": "ceada35696bc94ee0b7fbc19f8fdf9acb5ebfbedde8a784df651e841a028aa3e"
+  }
+}

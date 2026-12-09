@@ -1,0 +1,22 @@
+{
+  "status": "accepted",
+  "models_retrained": false,
+  "p_fpr": 0.995,
+  "nominal_train_FPR": 0.005,
+  "threshold_source": "benign_train_in_sample_scores",
+  "quantile_method": "linear",
+  "prediction_rule": "score >= threshold",
+  "metric_aggregation": "mean and sample std across five account splits",
+  "independent_final_test_available": false,
+  "baseline_selection_unchanged": true,
+  "interpretation": "nominal in-sample training target; finite samples, tied scores and new accounts can change observed FPR",
+  "cached_input_sha256": {
+    "training\\artifacts\\evaluation\\val_max_f1\\evaluation_predictions.csv": "fb8079755ceb6b5d159505ed0e38062b940ccf86d92e5ec00a53c375637f3587",
+    "training\\artifacts\\evaluation\\val_max_f1\\summary.csv": "cf95c2d2029da3ff54c75269d2f80f5fbc0bf4a2615eacffff05c2b5e7352515",
+    "training\\artifacts\\scores\\fold_1\\train_scores.npz": "d03c12bc3a5fec96ba43321f92b01bd976fcc0026429d207b6b9401d89ef3dba",
+    "training\\artifacts\\scores\\fold_2\\train_scores.npz": "8700e62d98efb2587f63d0728ce03433455391b68fe6728b826115023ee58b0b",
+    "training\\artifacts\\scores\\fold_3\\train_scores.npz": "05434470a753211a92d687643e89472f635d1a42d45a87bcdb8c5f95b4dae57a",
+    "training\\artifacts\\scores\\fold_4\\train_scores.npz": "8fb6403e2ca5105f073f232b3937b209dd42ff78906bf30233488e61382e4f06",
+    "training\\artifacts\\scores\\fold_5\\train_scores.npz": "98dbc8d7a4052006d9bb4c90f82a4df1c44d891ebfeb1e55e93e73a1a99420f4"
+  }
+}

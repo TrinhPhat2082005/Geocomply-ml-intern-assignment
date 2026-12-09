@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "benign_samples": 800,
+  "accounts": 10,
+  "equal_samples_per_account": 80,
+  "account_ID_excluded_from_distances": true,
+  "original_space_neighbors_verified_by_pairwise_distances": true,
+  "raw_sample_IDs_and_source_hash_checked": true,
+  "notebook_and_standalone_plot_created": true
+}

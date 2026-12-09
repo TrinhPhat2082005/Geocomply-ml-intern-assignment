@@ -1,0 +1,132 @@
+{
+  "protocol_version": "v3",
+  "status": "accepted",
+  "seed": 42,
+  "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "data_scope": "all 15368 labeled rows; no permanent holdout",
+  "split_method": "five repeated account-group splits; not standard KFold",
+  "account_groups": "acc_attack when n_attack > n_benign; otherwise acc_benign",
+  "account_counts": {
+    "train": {
+      "attack": 4,
+      "benign": 108
+    },
+    "validation": {
+      "attack": 1,
+      "benign": 13
+    },
+    "test": {
+      "attack": 1,
+      "benign": 13
+    }
+  },
+  "attack_order": [
+    "acct_0071",
+    "acct_0053",
+    "acct_0145",
+    "acct_0107",
+    "acct_0015",
+    "acct_0003"
+  ],
+  "attack_rotation": "test=a[i], validation=a[(i+1)%6], train=remaining four; i=0..4",
+  "benign_assignment": "sorted account IDs permuted by seed 42+i; train [:108], validation [108:121], test [121:]",
+  "account_disjoint_within_round": true,
+  "overlap_between_rounds": true,
+  "sample_labels": "unchanged",
+  "approximate_row_ratio": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "threshold_source": "validation_max_F1",
+  "threshold_tie": "highest threshold",
+  "prediction_rule": "score >= threshold",
+  "selection": "mean test F1 across five rounds",
+  "selection_tie": [
+    "higher mean Recall_attack",
+    "model name ascending",
+    "candidate name ascending"
+  ],
+  "metrics": [
+    "ACC",
+    "F1",
+    "FPR",
+    "Recall_attack"
+  ],
+  "FPR_role": "alternative_train_threshold_and_test_metric",
+  "cv_std": "sample std ddof=1",
+  "candidate_grid": {
+    "RF": {
+      "baseline": {
+        "max_depth": 12,
+        "min_samples_leaf": 2
+      },
+      "simple": {
+        "max_depth": 8,
+        "min_samples_leaf": 5
+      },
+      "flexible": {
+        "max_depth": 16,
+        "min_samples_leaf": 2
+      }
+    },
+    "XGBoost": {
+      "baseline": {
+        "max_depth": 4,
+        "min_child_weight": 3
+      },
+      "simple": {
+        "max_depth": 3,
+        "min_child_weight": 8
+      },
+      "flexible": {
+        "max_depth": 6,
+        "min_child_weight": 3
+      }
+    },
+    "LightGBM": {
+      "baseline": {
+        "num_leaves": 15,
+        "max_depth": 6,
+        "min_child_samples": 30
+      },
+      "simple": {
+        "num_leaves": 7,
+        "max_depth": 4,
+        "min_child_samples": 60
+      },
+      "flexible": {
+        "num_leaves": 31,
+        "max_depth": 7,
+        "min_child_samples": 20
+      }
+    }
+  },
+  "feature_count": 67,
+  "scaling": false,
+  "preprocessing_fit": "training rows only; no cross-fit",
+  "model_seed": "42+i for i=0..4",
+  "refit_after_threshold": false,
+  "independent_final_test_available": false,
+  "selection_test_scores_are_not_independent_final_test": true,
+  "prior_test_exposure": true,
+  "deployment_bundle_created": false,
+  "sha256": {
+    "data/sessions_train.csv": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+    "data/splits/account_repeated_811_v3.csv": "e66b985357f72c008a864734821a0a95495dad73c769a5f7bcc7b9521df6fe32",
+    "utils/filter.py": "5839d995317315543434cb69f405dab1e5f135ad370d304c9e54525152f35dc2",
+    "training/requirements.txt": "0b19f30167ab36400de13df7b6a078baf320919059ca7890f5097da948707261"
+  },
+  "threshold_methods": {
+    "validation_max_F1": {
+      "source": "validation",
+      "tie": "highest threshold"
+    },
+    "train_quantile_0p995": {
+      "source": "benign_train_in_sample",
+      "p_fpr": 0.995,
+      "nominal_FPR": 0.005,
+      "method": "linear"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "fits": 45,
+  "thresholds_checked": 45,
+  "account_and_row_membership_reproduced": true,
+  "no_account_overlap_within_round": true,
+  "all_four_metrics_recomputed": true,
+  "validation_thresholds_checked_against_sklearn": true,
+  "training_only_medians_checked": true,
+  "selection_and_protocol_hashes_checked": true
+}

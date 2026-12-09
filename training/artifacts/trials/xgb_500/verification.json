@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "models_fitted_and_saved": 5,
+  "first_300_tree_predictions_match_baseline_on_train_validation_test": true,
+  "validation_max_F1_checked_against_sklearn": true,
+  "restored_model_prediction_parity": true,
+  "baseline_models_scores_protocol_and_plans_unchanged": true,
+  "saved_tree_counts_and_model_hashes_checked": true,
+  "metrics_thresholds_and_sample_std_checked_from_saved_scores": true
+}

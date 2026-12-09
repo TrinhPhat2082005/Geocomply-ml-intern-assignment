@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "thresholds_checked": 45,
+  "models_retrained": true,
+  "original_val_test_scores_matched": true,
+  "saved_model_count": 45,
+  "all_four_metrics_checked_against_sklearn": true,
+  "input_scores_and_baseline_unchanged": true
+}
