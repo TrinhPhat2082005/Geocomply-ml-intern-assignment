@@ -1,0 +1,71 @@
+{
+  "status": "survey_reference",
+  "source": "train partition only",
+  "fold": 1,
+  "fit_rows": 12381,
+  "abs_skew_mean_cutoff": 0.5,
+  "new_features": false,
+  "model_retrained": false,
+  "defaults": {
+    "handshake_ms": {
+      "method": "median",
+      "value": 58.2
+    },
+    "retry_count": {
+      "method": "median",
+      "value": 1.0
+    },
+    "sensor_consistency": {
+      "method": "median",
+      "value": 0.838
+    },
+    "session_duration_s": {
+      "method": "median",
+      "value": 223.71
+    },
+    "scan_duration_ms": {
+      "method": "median",
+      "value": 446.35
+    },
+    "visible_network_count": {
+      "method": "mean",
+      "value": 7.494548097891931
+    },
+    "battery_level": {
+      "method": "median",
+      "value": 0.581
+    },
+    "storage_free_ratio": {
+      "method": "mean",
+      "value": 0.43201381148534046
+    },
+    "ram_used_ratio": {
+      "method": "mean",
+      "value": 0.619761489378887
+    },
+    "process_count": {
+      "method": "mean",
+      "value": 115.6060092076569
+    },
+    "step_ratio": {
+      "method": "median",
+      "value": 0.00026
+    },
+    "hour_of_day": {
+      "method": "fixed_0",
+      "value": 0.0
+    },
+    "noise_a": {
+      "method": "mean",
+      "value": 0.23606477667393586
+    },
+    "noise_b": {
+      "method": "mean",
+      "value": 49.89058476698166
+    },
+    "noise_c": {
+      "method": "mean",
+      "value": 0.01773564332444875
+    }
+  }
+}

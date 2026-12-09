@@ -1,0 +1,18 @@
+{
+  "total_flows": 4430,
+  "valid_event_ts": 4428,
+  "missing_or_invalid_event_ts": 2,
+  "out_of_order_pairs": 0,
+  "start_utc": "2026-09-01T01:01:53.087714+00:00",
+  "end_utc": "2026-10-30T23:43:58.604554+00:00",
+  "span_ms": 5179325516.84,
+  "mean_flows_per_ms": 8.549375754821455e-07,
+  "mean_flows_per_second": 0.0008549375754821455,
+  "max_flows_in_one_ms_bucket": 1,
+  "valid_adjacent_gaps": 4425,
+  "mean_gap_ms": 1169528.089077966,
+  "median_gap_ms": 730525.856,
+  "min_gap_ms": 59.573,
+  "P1_gap_ms": 8059.173560000001,
+  "P99_gap_ms": 6425139.080440014
+}

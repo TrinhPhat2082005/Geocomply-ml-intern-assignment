@@ -3,11 +3,18 @@ __pycache__/
 .ipynb_checkpoints/
 .training_runtime/
 .training_tmp/
+.venv/
 pipeline/output/
+evaluation/output_clock_ao/
+evaluation/output_replay/
+evaluation/test_report.json
+evaluation/reproducibility/
 
-# Excluded from the initial training-only submission.
-pipeline/
+# Keep working notes and runtime output local; publish READMEs and PLAN explicitly.
 *.[mM][dD]
-/Makefile
-/.dockerignore
-/tests/test_pipeline.py
+!**/README.md
+!/PLAN.md
+pipeline/artifacts/archive/
+pipeline/artifacts/validation.json
+evaluation/run_*/
+evaluation/http_*/

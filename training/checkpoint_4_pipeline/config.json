@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "model_factory": "pipeline.src.model:load_sklearn",
+  "model_options": {},
+  "model_path": "model.joblib",
+  "preprocessing_path": "preprocessing.json",
+  "numeric_defaults_path": "numeric_defaults.json",
+  "model_version": "rf-simple-300-full-4aba1d3590a7",
+  "threshold": 0.6216410227796889,
+  "threshold_method": "train_quantile_0p995",
+  "model_sha256": "4aba1d3590a7b335843e771b9e9d485553aa8a47b36701d6f5ff10a84a51977b",
+  "preprocessing_sha256": "3cb8b87bc1b0a8cab4b94ddefc146d941f288b0a4cbf97249943af68ca45760c",
+  "numeric_defaults_sha256": "0438d327ae55f5aae3b9d31a070d941e2e6f8db326ff8d4fb6563cff33f2c1d5"
+}

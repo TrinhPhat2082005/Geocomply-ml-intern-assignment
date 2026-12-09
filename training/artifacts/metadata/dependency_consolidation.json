@@ -1,0 +1,27 @@
+{
+  "reason": "Consolidate all dependencies in root requirements.txt",
+  "previous_manifests": {
+    "training/requirements.txt": {
+      "sha256": "0b19f30167ab36400de13df7b6a078baf320919059ca7890f5097da948707261",
+      "contents": "numpy==2.3.5\npandas==3.0.1\nscipy==1.18.1\nscikit-learn==1.9.1\njoblib==1.6.0\ncloudpickle==3.1.3\nthreadpoolctl==3.8.0\nxgboost==3.4.1\nlightgbm==4.7.0\nmatplotlib==3.11.2\nipython==9.19.1\nipykernel==7.4.0\n"
+    },
+    "training/analysis_requirements.txt": {
+      "sha256": "d48e7f39edc0b9a49c0990166e578e84e0e017e69f86b68536d247115179a6e0",
+      "contents": "-r requirements.txt\nshap==0.54.1\nnumba==0.68.1\nllvmlite==0.50.0\nslicer==0.0.8\ntqdm==4.70.1\n"
+    },
+    "pipeline/requirements.txt": {
+      "sha256": "d4187c53969a1f16d0cea14e8b4585241c3e9a445a961593bc94f83572bfcef4",
+      "contents": "numpy==2.3.5\npandas==3.0.1\nscipy==1.18.1\nscikit-learn==1.9.1\njoblib==1.6.0\nthreadpoolctl==3.8.0\nnarwhals==2.30.0\npython-dateutil==4.0.0\ntzdata==2026.6\n"
+    },
+    "pipeline/requirements-lightgbm.txt": {
+      "sha256": "2afa4386839191d6ab10de6fa8be0cb4099539af53d05231d7e21f9c285c01c3",
+      "contents": "-r requirements.txt\nlightgbm==4.7.0\n"
+    },
+    "pipeline/requirements-xgboost.txt": {
+      "sha256": "ac45d1baea4620019f1b52bfe1a143df4d2f861b380564685ab99d705cf95ab1",
+      "contents": "-r requirements.txt\nxgboost==3.4.1\n"
+    }
+  },
+  "current_manifest": "requirements.txt",
+  "current_sha256": "495f33277bebc5c16f3a80a228da2f9a6daee904fb749f67ddac06f6f00ffef6"
+}

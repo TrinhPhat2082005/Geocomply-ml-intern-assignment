@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "flows": 4430,
+    "mean_ms_per_flow": 60.116109097065454,
+    "P50_ms_per_flow": 57.2439,
+    "P95_ms_per_flow": 87.87523,
+    "P99_ms_per_flow": 95.397062,
+    "min_ms_per_flow": 38.0395,
+    "max_ms_per_flow": 152.4625,
+    "RF_only_estimated_flows_per_s": 16.6344764326874,
+    "mean_event_gap_ms": 1169528.089077966
+  },
+  "model_version": "rf-simple-300-full-4aba1d3590a7",
+  "model_sha256": "4aba1d3590a7b335843e771b9e9d485553aa8a47b36701d6f5ff10a84a51977b",
+  "config_fingerprint": "4c24eea2a54cf59691a2dba476a77304e85152eb44b9a9d228e652a03879ff08",
+  "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+  "warmup_calls": 5,
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "RF_params": {
+    "n_estimators": 300,
+    "max_depth": 8,
+    "min_samples_leaf": 5,
+    "n_jobs": 4
+  },
+  "models_retrained": false,
+  "measurement": "RF model module, one flow per call; features prepared outside timer",
+  "excluded": [
+    "feature extraction",
+    "queue wait",
+    "batch formation",
+    "disk output"
+  ],
+  "not_a_production_SLA": true
+}

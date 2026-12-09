@@ -115,7 +115,7 @@
     "data/sessions_train.csv": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
     "data/splits/account_repeated_811_v3.csv": "e66b985357f72c008a864734821a0a95495dad73c769a5f7bcc7b9521df6fe32",
     "utils/filter.py": "5839d995317315543434cb69f405dab1e5f135ad370d304c9e54525152f35dc2",
-    "training/requirements.txt": "0b19f30167ab36400de13df7b6a078baf320919059ca7890f5097da948707261"
+    "requirements.txt": "495f33277bebc5c16f3a80a228da2f9a6daee904fb749f67ddac06f6f00ffef6"
   },
   "threshold_methods": {
     "validation_max_F1": {
@@ -128,5 +128,11 @@
       "nominal_FPR": 0.005,
       "method": "linear"
     }
+  },
+  "dependency_manifest_consolidation": {
+    "original_manifest": "training/requirements.txt",
+    "original_sha256": "0b19f30167ab36400de13df7b6a078baf320919059ca7890f5097da948707261",
+    "record": "training/artifacts/metadata/dependency_consolidation.json",
+    "evaluation_models_and_numeric_results_unchanged": true
   }
 }

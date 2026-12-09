@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "accepted",
+  "source": "all sessions_train.csv; final refit",
+  "fold": null,
+  "fit_rows": 15368,
+  "new_features": false,
+  "method_policy": "fixed per-feature mean/median choices already accepted; hour_of_day=0",
+  "preprocessing_sha256": "3cb8b87bc1b0a8cab4b94ddefc146d941f288b0a4cbf97249943af68ca45760c",
+  "source_csv": "data/sessions_train.csv",
+  "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "defaults": {
+    "handshake_ms": {
+      "method": "median",
+      "value": 60.12
+    },
+    "retry_count": {
+      "method": "median",
+      "value": 1.0
+    },
+    "sensor_consistency": {
+      "method": "median",
+      "value": 0.845
+    },
+    "session_duration_s": {
+      "method": "median",
+      "value": 222.75
+    },
+    "scan_duration_ms": {
+      "method": "median",
+      "value": 445.37
+    },
+    "visible_network_count": {
+      "method": "mean",
+      "value": 7.4746225923997915
+    },
+    "battery_level": {
+      "method": "median",
+      "value": 0.582
+    },
+    "storage_free_ratio": {
+      "method": "mean",
+      "value": 0.41963437011972937
+    },
+    "ram_used_ratio": {
+      "method": "mean",
+      "value": 0.6208282795419052
+    },
+    "process_count": {
+      "method": "mean",
+      "value": 117.44729307652264
+    },
+    "step_ratio": {
+      "method": "median",
+      "value": 0.00027
+    },
+    "hour_of_day": {
+      "method": "fixed_0",
+      "value": 0.0
+    },
+    "noise_a": {
+      "method": "mean",
+      "value": 0.24280498438313378
+    },
+    "noise_b": {
+      "method": "mean",
+      "value": 49.828638729828214
+    },
+    "noise_c": {
+      "method": "mean",
+      "value": 0.019699115044247782
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "flows": 4430,
+  "total_seconds": 229.84933290000117,
+  "average_ms_per_flow": 51.88472525959394,
+  "model_loaded_before_timer": true,
+  "features_prepared_before_timer": true,
+  "execution": "sequential predict_proba, one flow per call",
+  "n_jobs": 4,
+  "model_sha256": "4aba1d3590a7b335843e771b9e9d485553aa8a47b36701d6f5ff10a84a51977b"
+}
