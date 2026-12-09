@@ -98,7 +98,19 @@ Lệnh khởi chạy hai container: `inference` nạp RF và chờ nhận flow; 
 
 Demo mặc định giới hạn gap trên lịch phát ở 100 ms để hoàn thành nhanh; raw timestamp trong dữ liệu giữ nguyên. Đây là demo nén thời gian. Khái niệm và cách chọn đoạn được giải thích ở [pipeline/test/README.md](pipeline/test/README.md).
 
-Kết quả mong đợi: **100 flow nhận được score, 0 lỗi, audit pass**. Thời gian phụ thuộc máy; lượt Python đã đo khoảng 13 giây, không tính build image. Sau khi lệnh kết thúc, mở các file này trên host:
+Kết quả mong đợi: **100 flow nhận được score, 0 lỗi, audit pass**. Thời gian phụ thuộc máy; lượt Python đã đo khoảng 13 giây, không tính build image.
+
+Terminal sẽ in thông báo hoàn tất và đường dẫn trên host:
+
+```text
+Done! HTTP replay completed; audit PASS. 100/100 flows scored; 0 errors.
+Results on host (relative to repository root):
+  Report: evaluation/output_replay/REPORT.md
+  Scores: evaluation/output_replay/scores.jsonl
+  Timing: evaluation/output_replay/timings.csv
+```
+
+Sau khi lệnh kết thúc, mở các file này trên host:
 
 | Muốn xem gì? | File cần mở |
 | --- | --- |
@@ -119,6 +131,8 @@ docker compose -f docker.yml run --rm clock
 Bước này chấm toàn bộ stream bằng RF thật và bỏ qua các khoảng nhàn rỗi trên timeline mô phỏng. Không phải đợi gần 60 ngày theo thời gian dữ liệu. Lệnh có thể mất vài phút; terminal in tiến độ mỗi 500 flow.
 
 Kết quả mong đợi: **4.430 score, 0 lỗi, audit pass**. Mở **`evaluation/output_clock_ao/REPORT.md`** trên host. Score, timing từng flow, lỗi, summary và audit nằm cùng thư mục, với tên file tương tự bước 4.
+
+Khi xong, terminal cũng in `Done! Virtual clock completed` và các đường dẫn kết quả. Nếu có flow lỗi hoặc audit không qua, thông báo sẽ ghi rõ trạng thái đó thay vì báo thành công toàn bộ.
 
 Hai phép đánh giá ghi vào hai thư mục riêng, nên chạy clock không ghi đè HTTP replay. Xem [tài liệu đánh giá](pipeline/test/README.md) để hiểu clock ảo kiểm chứng được gì và các giới hạn của nó.
 

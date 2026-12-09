@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 from pipeline.src.clock import EventSchedule
 from pipeline.src.metrics import write_summary
 from pipeline.src.source import read_records
-from pipeline.test.evaluate import audit_outputs, build_index, report
+from pipeline.test.evaluate import audit_outputs, build_index, report, print_completion
 
 
 def prepare_segment(source, folder, *, count=100, gap_cap_seconds=.1):
@@ -174,6 +174,7 @@ def main(argv=None):
     summary = run_replay(args.endpoint, args.input, args.output_root, count=args.count,
                          gap_cap_seconds=args.gap_cap_seconds, wait_seconds=args.wait_seconds)
     print(json.dumps({key:summary[key] for key in ('records','scored','errors','total_execution_seconds','audit')},ensure_ascii=False))
+    print_completion(summary, args.output_root, 'output_replay')
     return 0 if summary['audit']['passed'] else 1
 
 

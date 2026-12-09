@@ -8,6 +8,8 @@ x-runtime: &runtime
   init: true
   volumes:
     - ./evaluation:/output
+  environment:
+    PIPELINE_HOST_OUTPUT_ROOT: ./evaluation
   restart: "no"
 
 services:

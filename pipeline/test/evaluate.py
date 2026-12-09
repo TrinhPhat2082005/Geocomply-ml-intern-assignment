@@ -7,6 +7,7 @@ import csv
 import hashlib
 import importlib.metadata
 import json
+import os
 import platform
 import sys
 import time
@@ -118,6 +119,28 @@ def build_index(root):
     (root / 'RESULTS.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
 
+def print_completion(summary, output_root, output_name):
+    """Show the audit outcome and result paths, translating the Compose mount."""
+    audit = summary['audit']
+    title = 'HTTP replay' if summary['clock'] == 'http' else 'Virtual clock'
+    if not audit['passed']:
+        outcome = f'FAILED: {title} output audit did not pass.'
+    elif summary['errors']:
+        outcome = f'Completed with errors: {title}; inspect errors.jsonl.'
+    else:
+        outcome = f'Done! {title} completed; audit PASS.'
+    print(f"\n{outcome} {summary['scored']}/{audit['input_flows']} flows scored; "
+          f"{summary['errors']} errors.", flush=True)
+    host_root = os.getenv('PIPELINE_HOST_OUTPUT_ROOT')
+    folder = Path(host_root or output_root) / output_name
+    print('Results on host (relative to repository root):' if host_root else 'Results:', flush=True)
+    for label, name in [('Report', 'REPORT.md'), ('Scores', 'scores.jsonl'), ('Timing', 'timings.csv')]:
+        print(f'  {label}: {(folder / name).as_posix()}', flush=True)
+    if summary['errors'] or not audit['passed']:
+        print(f"  Errors: {(folder / 'errors.jsonl').as_posix()}", flush=True)
+        print(f"  Audit:  {(folder / 'audit.json').as_posix()}", flush=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Full-stream virtual-clock evaluation')
     parser.add_argument('--mode', choices=['clock'], default='clock')
@@ -144,6 +167,7 @@ def main(argv=None):
     report(folder, summary)
     build_index(args.output_root)
     print(json.dumps({k:summary[k] for k in ('clock','records','scored','errors','elapsed_seconds','total_execution_seconds')},ensure_ascii=False))
+    print_completion(summary, args.output_root, 'output_clock_ao')
     return 0 if summary['audit']['passed'] else 1
 
 

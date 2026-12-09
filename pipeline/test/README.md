@@ -162,6 +162,8 @@ HTTP body sai giao thức trả 400 và chưa tính là session đã nhận. D�
 
 Đường dẫn dưới đây tính từ gốc repo. Sau khi chạy, bắt đầu bằng **`evaluation/RESULTS.md`**, rồi mở REPORT của chế độ cần xem.
 
+Sau khi ghi báo cáo, CLI in trạng thái hoàn tất và đường dẫn `REPORT.md`, `scores.jsonl`, `timings.csv`. Compose đặt `PIPELINE_HOST_OUTPUT_ROOT=./evaluation` để thông báo chỉ đúng đường dẫn trên host thay cho `/output` trong container. `Done!` chỉ xuất hiện khi audit qua và không có flow lỗi; các trường hợp còn lại in `Completed with errors` hoặc `FAILED`.
+
 | File trong thư mục của mỗi chế độ | Nội dung |
 | --- | --- |
 | `REPORT.md` | Kết quả tổng, coverage, tổng thời gian, queue peak, mean/P50/P95/P99/max từng bước. |

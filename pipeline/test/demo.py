@@ -11,6 +11,7 @@ import time
 
 from pipeline.test.http_replay import run_replay
 from pipeline.src.metrics import write_summary
+from pipeline.test.evaluate import print_completion
 
 
 def main(argv=None):
@@ -43,6 +44,7 @@ def main(argv=None):
             write_summary(args.output_root/'output_replay/summary.json', result)
             print(json.dumps({'flows':result['records'],'scored':result['scored'],'errors':result['errors'],
                               'local_demo_seconds':time.perf_counter()-started,'audit':result['audit']['passed']}))
+            print_completion(result, args.output_root, 'output_replay')
             return 0 if result['audit']['passed'] else 1
         finally:
             server.terminate()
