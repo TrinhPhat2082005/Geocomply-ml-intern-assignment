@@ -95,6 +95,10 @@ Không scale với RF, XGBoost và LightGBM. Giữ các cờ 0/1; ba cột categ
 
 **Đã chốt:** Dùng toàn bộ **15.368 session** (14.722 benign, 646 attack), chia **theo account gần 8:1:1 và lặp 5 lần**. Đây là repeated group splitting, không phải K-fold chuẩn. Trong mỗi vòng, account chỉ thuộc một trong train/validation/test.
 
+**Lý do chia theo account:** pattern hành vi bình thường của mỗi account vốn đã khác nhau. Ảnh t-SNE trong [data_exploration.ipynb](training/data_exploration.ipynb) (10 account benign, 80 session/account, mỗi account một màu) cho thấy session benign tụ thành cụm theo account: trước khi giảm chiều, **43,79%** trong 15 láng giềng gần nhất thuộc cùng account, so với **9,87%** khi xáo trộn nhãn account. Nếu chia ngẫu nhiên theo session, cùng một account nằm ở cả train và test, model đã thấy pattern của account đó nên FPR sẽ lạc quan. Chia theo account để đánh giá **FPR còn giữ được bao nhiêu khi chấm các account khác với account train**, đúng với stream thật (account hoàn toàn mới so với file train).
+
+![t-SNE session benign theo account](training/artifacts/analysis/tsne/benign_accounts_tsne.png)
+
 | Nhóm account | Quy ước | Tổng account | Train mỗi vòng | Validation | Test |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Attack chủ đạo | `n_attack > n_benign` | 6 | 4 | 1 | 1 |
