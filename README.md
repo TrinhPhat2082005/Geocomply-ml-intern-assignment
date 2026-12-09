@@ -2,6 +2,8 @@
 
 Nhận từng session, tạo 67 feature và chấm điểm bằng Random Forest đã train. Có sẵn model và dữ liệu mẫu; không cần train lại.
 
+**Thiết kế chi tiết và lý do thiết kế: đọc [PLAN.md](PLAN.md).**
+
 ## Cấu trúc repository
 
 ```text
@@ -211,9 +213,26 @@ Các lệnh Python lưu output tại **cùng các đường dẫn `evaluation/` 
 
 ## Pipeline
 
+```text
+                                                               ┌────────────────┐
+                                                               │ Model artifact │
+                                                               │ (load once)    │
+                                                               └────────┬───────┘
+                                                                        ▼
+┌────────────────┐   ┌────────────────┐   ┌────────────────┐   ┌────────────────┐   ┌────────────────┐
+│ Session in     │──▶│ Bounded queue  │──▶│ Features       │──▶│ RF model       │──▶│ Sink           │
+│ (file / HTTP)  │   │ (RAM · 1024)   │   │ 67 · defaults  │   │ score + label  │   │ fsync + ckpt   │
+└────────────────┘   └────────┬───────┘   └────────┬───────┘   └────────────────┘   └────────┬───────┘
+                              │ full               │ unrecoverable                           │
+                              ▼                    ▼                                         ▼
+                        ┌──────────────────────────────────┐                           scores.jsonl
+                        │ errors.jsonl                     │
+                        └──────────────────────────────────┘
+```
+
 Một worker giữ RF trong bộ nhớ và xử lý ngay từng flow qua queue giới hạn. Flow không vào được queue được lưu riêng với `type_error=queue_full`; flow lỗi không phục hồi được dùng `Can_not_detect`. Các flow khác tiếp tục được xử lý. Model/config/nguồn hoặc nơi lưu trữ lỗi nghiêm trọng được báo thành lỗi vận hành.
 
-Chỉ dẫn về khái niệm clock ảo, ý tưởng HTTP replay, thuật toán lên lịch, cơ chế retry, danh sách output, schema và cách đọc timing nằm trong **[pipeline/test/README.md](pipeline/test/README.md)**. Chi tiết xử lý feature và quyết định model ở [PLAN.md](PLAN.md).
+Chỉ dẫn về khái niệm clock ảo, ý tưởng HTTP replay, thuật toán lên lịch, cơ chế retry, danh sách output, schema và cách đọc timing nằm trong **[pipeline/test/README.md](pipeline/test/README.md)**.
 
 ## Model và đánh giá
 
