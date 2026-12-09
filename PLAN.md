@@ -246,6 +246,36 @@ Output được tạo trong `evaluation/output_clock_ao/`: scores/errors JSONL, 
 
 Đã kiểm chứng virtualenv mới cài requirements, pip check, regression tests và bản export thư mục riêng. Một process ghi mỗi bộ output, source không thay đổi khi resume. Queue RAM chưa phải durable ingress. 100× tải cần đo burst/disk/capacity; production cần durable source, worker/partition phù hợp, monitoring, retention, version/rollback và theo dõi drift.
 
+### HTTP replay và Docker Compose
+
+Đã chốt và triển khai thêm hai process/container độc lập: **replay** đọc CSV, lên lịch và gửi HTTP; **inference** nạp RF một lần, nhận vào queue giới hạn, worker tạo feature/chấm điểm/ghi output. Clock ảo toàn file giữ nguyên. Tách nguồn khỏi inference giúp thử flow đến khi RF bận và kiểm tra giao tiếp/retry, không tự làm RF nhanh hơn.
+
+| Thành phần / công nghệ | Lý do và giới hạn |
+| --- | --- |
+| HTTP chuẩn Python (`http.server`, `urllib`) | Ít dependency cho demo, request nhanh chỉ enqueue, không chờ RF. Không coi server demo là gateway production. |
+| `GET /health`, `GET /status` | Replay đợi model sẵn sàng; kiểm số flow nhận/commit và lỗi worker. |
+| `POST /sessions`, `POST /finish` | Envelope gồm run_id, sequence 1..N, raw_flow. Chỉ kết thúc input khi đủ sequence; worker tiếp tục đến khi lưu đủ kết quả. |
+| Retry hữu hạn + dedup theo run/sequence/payload | Mất response không enqueue/chấm/lưu lỗi trùng trong cùng run; xung đột payload trả 400. HTTP 202 chỉ là nhận RAM hoặc lưu queue_full, không cam kết score/durable ingress qua crash. |
+| Dockerfile + `docker.yml` | Một image có code/model/dependency, hai container dùng lệnh khác nhau, Compose healthcheck và mạng nội bộ; chung volume output. Tests/clock là tool chạy riêng, không tạo thêm container trong demo mặc định. |
+| JSONL/checkpoint hiện có | Queue đầy chỉ raw flow bị từ chối lưu queue_full và cảnh báo; flow sau vẫn nhận lại. Parse/model lỗi thành Can_not_detect. Checkpoint HTTP đối chiếu run, chưa khôi phục queue HTTP qua crash; resume file nguồn vẫn giữ. |
+
+**Đoạn demo:** 100 dòng gốc liên tiếp **1.264–1.363**, có span ngắn nhất với đủ 100 dòng nhưng vẫn dài **78.734,282 giây**. Giữ nguyên raw/timestamp/thứ tự, chỉ cap gap lịch phát ở **0,1 giây**, tạo lịch 9,9 giây; gap nhỏ hơn cap vẫn giữ. Đây là demo nén thời gian, không gọi là replay đúng nhịp gốc. `--gap-cap-seconds 0` giữ gap thật và có thể chạy hàng giờ; `--count` đổi số flow. `selection.json` ghi cả lịch/span gốc và demo, số gap bị cap, SHA-256 nguồn.
+
+**Output:** `evaluation/output_replay/` gồm score/errors, timing, checkpoint, summary/audit/REPORT, segment gốc, selection, emissions và client/server summaries. Inference là writer duy nhất của score/timing; sender ghi selection và báo cáo cuối sau khi server complete. Latency server từ admission đến output, tách sender emission lag/HTTP ACK; không so đồng hồ monotonic giữa container. Thời gian client không bao gồm build image hay toàn bộ quá trình khởi động Compose; model load được báo riêng.
+
+**Đã kiểm chứng:** 34 regression/fault tests; HTTP thật giữa hai process Windows với 100/100 score, 0 lỗi, audit pass và score khớp clock ảo trong sai số số thực. Lượt đo khoảng 12,9 s có chờ local server, service mean khoảng 69,12 ms/flow, server P95 khoảng 80,12 ms. Compose config được CLI kiểm tra. Docker Engine máy phát triển vẫn lỗi 500/timeout, chưa xác nhận build/run container. Không đánh đồng kiểm tra YAML/process Python với kiểm chứng Docker.
+
 ## Makefile
 
-`make install`: cài dependency; `make test`: regression/fault tests; `make clock` hoặc `make run`: full clock ảo; `make evaluate`: test + clock; `make reproduce`: kiểm tra bản export; `make serve`/`make resume`: đọc nguồn theo timestamp thật và phục hồi checkpoint. Chạy từ gốc repo; hướng dẫn đầy đủ ở [README.md](README.md).
+| Target | Chức năng |
+| --- | --- |
+| `make install`, `make test` | Cài requirements và chạy regression/fault tests. |
+| `make clock` / `make run` | Full clock ảo. |
+| `make replay` | HTTP demo với hai process local, mặc định 100 flow và gap cap 0,1 s. |
+| `make evaluate` | Tests + clock + HTTP demo. |
+| `make reproduce` | Tests/demo ở bản export tối thiểu bằng interpreter hiện có. |
+| `make serve` / `make resume` | Full nguồn theo timestamp thật và resume file checkpoint. |
+| `make docker-build`, `make docker-test`, `make docker-clock` | Build image và chạy các tool riêng bằng Compose. |
+| `make docker-run`, `make docker-down` | Hai container inference/replay, kết thúc theo exit code replay; dọn container/network, giữ output host. |
+
+Tham số `PYTHON`, `OUTPUT_ROOT`, `QUEUE_SIZE`, `REPLAY_COUNT`, `GAP_CAP_SECONDS`; các biến queue/count/cap được export cho Compose. Chạy từ gốc repository. [README.md](README.md) là hướng dẫn tổng, gồm prerequisite, exact commands, output, model và giới hạn vận hành.

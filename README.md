@@ -20,11 +20,40 @@ pipeline/
 tests/test_filter.py             Kiểm tra feature extractor
 evaluation/                     Output và báo cáo được tạo khi chạy
 requirements.txt                Một bộ dependency đã pin cho toàn dự án
-Makefile                        Các lệnh cài đặt, test và clock ảo
+Makefile                        Cài đặt, clock ảo, HTTP demo và Compose
+docker.yml                      Hai container inference/replay và các tool riêng
 PLAN.md                         Thiết kế và quyết định xử lý dữ liệu
 ```
 
 ## How to run
+
+### Chạy bằng Docker Compose
+
+Cần cài Git và **Docker Engine/Docker Desktop kèm Compose v2** trước. Mở Docker Desktop và chọn Linux containers nếu dùng Windows/macOS. Trên Linux, khởi động Docker Engine và cấp quyền dùng Docker cho tài khoản hoặc chạy lệnh với sudo. Kiểm tra `docker version` có cả Client/Server và `docker compose version` chạy được; Dockerfile không tự khởi động Engine.
+
+```sh
+git clone https://github.com/TrinhPhat2082005/Geocomply-ml-intern-assignment.git
+cd Geocomply-ml-intern-assignment
+docker version
+docker compose version
+docker compose -f docker.yml build inference
+docker compose -f docker.yml run --rm tests
+docker compose -f docker.yml up --abort-on-container-exit --exit-code-from replay --force-recreate inference replay
+docker compose -f docker.yml down --remove-orphans
+```
+
+Lệnh `up` chạy đúng **hai container**: `replay` gửi HTTP và `inference` giữ queue/worker RF. Replay đợi healthcheck, gửi 100 flow, đợi đủ output/audit rồi thoát; Compose dừng container còn lại và trả exit code của replay. Output giữ lại trên host trong `evaluation/output_replay/`, đọc `REPORT.md` và `audit.json`.
+
+Chạy clock ảo toàn file trong container bằng `docker compose -f docker.yml run --rm clock`; output ở `evaluation/output_clock_ao/`. `tests` và `clock` thuộc profile tools, chỉ chạy khi gọi riêng, không tự tạo thêm container trong demo hai service.
+
+Các target Make tương đương: `make docker-build`, `make docker-test`, `make docker-run`, `make docker-clock`, `make docker-down`. Image gồm code, dữ liệu và RF đã train; không cần tải weights hay train lại. Chỉ một requirements.txt chung, nên image cũng chứa công cụ training/phân tích và lớn hơn image inference tối giản.
+
+Dockerfile tạo image; `docker.yml` cấu hình các process, mạng nội bộ, healthcheck và volume. Cùng một image, hai lệnh chạy khác nhau; container replay không nạp RF. HTTP chỉ nằm trong mạng Compose, không publish cổng ra host mặc định.
+
+**Trạng thái kiểm chứng:** 34 tests đã qua; cấu hình Compose đã được CLI kiểm tra; HTTP demo đã chạy bằng hai process Python độc lập trên Windows. Docker Engine máy phát triển lỗi 500/timeout, nên chưa xác nhận build/chạy container. Không coi kiểm tra YAML hoặc Python là bằng chứng container đã chạy.
+
+### Chạy bằng Python
+
 
 Cần Git, **Python 3.12**, internet để cài dependency; GNU Make là tùy chọn. Đã kiểm chứng Python **3.12.16** trên Windows với virtualenv mới, cài requirements, `pip check`, tests và bản export thư mục riêng. Chạy mọi lệnh từ thư mục gốc repository.
 
@@ -87,6 +116,42 @@ Output runtime được tạo tại máy chạy, không lưu sẵn trong Git. V�
 Output thật còn có dòng/offset nguồn. `prediction=1` khi score ≥ threshold. `data_missing` liệt kê feature phải fallback, không đưa thêm feature vào RF. Lỗi có score/prediction null và giữ raw flow; sensor vắng bình thường không bị đánh lỗi missing. Stream không có nhãn: tỷ lệ cảnh báo **không phải FPR**, không tính ACC/F1/recall từ stream.
 
 Lượt clock ảo đã kiểm tra: **4.430 score, 0 lỗi, không thiếu/trùng**, 219 cảnh báo, queue peak 1/1.024; tổng 361,96 s, service mean 81,19 ms/flow, end-to-end P95 138,58 ms. Đây là phép đo Windows máy phát triển, không phải SLA hoặc benchmark tải 100 lần. Dùng output mới khi muốn giữ lịch sử: `--output-root evaluation/run_02`.
+
+## Replay HTTP với nhiều flow
+
+```text
+Container replay                           Container inference
+CSV → lịch phát → POST /sessions ── HTTP ─→ queue → worker RF → output
+                  GET /status ←────────── số flow đã commit / trạng thái
+```
+
+Đoạn 100 dòng liên tiếp có span gốc ngắn nhất trong file là dòng **1.264–1.363**, vẫn dài khoảng **21,87 giờ**. Vì vậy demo mặc định giữ nguyên raw rows, timestamp và thứ tự, nhưng **giới hạn mỗi gap trên lịch phát ở 100 ms**; 100 flow được lên lịch trong 9,9 giây. Gap vốn ngắn hơn giới hạn sẽ được giữ. Đây là **demo nén thời gian**, không phải replay đúng nhịp gốc và không dùng để kết luận throughput/FPR production.
+
+`selection.json` ghi đoạn nguồn, SHA-256, span gốc, lịch phát, số gap bị giới hạn. Đổi số flow/gap bằng CLI `--count` và `--gap-cap-seconds`; giá trị gap cap **0** giữ nguyên nhịp gốc, có thể mất hàng giờ. Không sửa `event_ts` để tạo feature.
+
+Không có Docker vẫn thử cùng giao thức bằng hai process cục bộ:
+
+```sh
+python -m pipeline.test.demo --count 100 --gap-cap-seconds 0.1
+```
+
+Hoặc `make replay REPLAY_COUNT=100 GAP_CAP_SECONDS=0.1`. Để chạy riêng: terminal 1 dùng `python -m pipeline.src.http_server --port 8080`; terminal 2 dùng `python -m pipeline.test.http_replay --endpoint http://127.0.0.1:8080 --count 100 --gap-cap-seconds 0.1`. Dừng server sau khi demo xong. Thay endpoint bằng flag, không phụ thuộc hostname/port máy phát triển.
+
+| HTTP endpoint | Ý nghĩa |
+| --- | --- |
+| `GET /health`, `GET /status` | Model/worker sẵn sàng, số flow nhận/commit, trạng thái lỗi hoặc hoàn tất. |
+| `POST /sessions` | Envelope gồm run_id, sequence 1..N và raw_flow. HTTP 202 trả ngay khi nhận vào RAM hoặc lưu queue_full, không đợi inference. |
+| `POST /finish` | Khai báo expected=N, chỉ chấp nhận khi đã nhận đủ sequence 1..N; worker tiếp tục xử lý queue. |
+
+Client retry hữu hạn khi mất kết nối hoặc HTTP 5xx. Cùng run_id/sequence/payload được nhận diện để không enqueue/chấm/lưu lỗi hai lần; đổi payload cho sequence cũ bị từ chối. Flow đã lưu queue_full không tự chấm lại khi retry. HTTP body sai giao thức trả 400 và chưa được tính là session đã nhận; raw_flow sai dữ liệu trong envelope hợp lệ vẫn được xử lý/lưu Can_not_detect như bình thường.
+
+**Ranh giới độ bền:** HTTP 202 chỉ xác nhận nhận vào RAM, không cam kết score đã ghi hoặc sống qua crash. Dedup chỉ trong một lượt process, không thay durable broker/idempotency store. Kết quả chỉ được coi là xong khi `/status` completed và audit pass. Server HTTP dùng thư viện chuẩn để demo, chưa phải HTTP gateway production.
+
+`evaluation/output_replay/` có các file chung như clock, thêm `replay_segment.csv`, `selection.json`, `emissions.csv`, `client_summary.json`, `server_summary.json`. Mỗi lượt ghi lại thư mục tương ứng; không chạy đồng thời nhiều demo vào cùng output. Compose force-recreate server để bắt đầu run mới. Checkpoint HTTP chỉ phục vụ đối chiếu output của run; chưa hỗ trợ khôi phục queue HTTP sau crash. Resume file replay ở pipeline.src vẫn được giữ.
+
+Latency của HTTP được tính từ **server nhận flow đến output đã ghi**, gồm queue/transform/RF/sink; không so sánh đồng hồ monotonic giữa container. `emissions.csv` đo riêng sai lệch lịch phát và thời gian nhận HTTP ACK ở phía gửi. Không gọi latency server này là thời gian từ event gốc đến score. Tổng thời gian client không bao gồm build image hoặc toàn bộ startup Compose; thời gian load model được ghi riêng.
+
+Kết quả demo trên Windows: **100/100 score, 0 lỗi**, queue peak 1, khoảng **12,9 giây** gồm chờ server sẵn sàng; service mean khoảng 69,12 ms/flow, server latency P95 khoảng 80,12 ms. RF score khớp kết quả clock ảo trong sai số số thực. Các ca kiểm tra HTTP bổ sung gồm flow lỗi vẫn chạy tiếp, ACK không đợi RF, retry không trùng, queue đầy rồi nhận lại flow và giao thức lỗi không làm chết server.
 
 ## Model và đánh giá
 

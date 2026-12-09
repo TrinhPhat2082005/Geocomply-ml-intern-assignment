@@ -80,7 +80,7 @@ def report(folder, summary):
         f"- Input / scored / errors: **{audit['input_flows']} / {audit['scored']} / {audit['errors']}**.",
         f"- Output audit: **{'PASS' if audit['passed'] else 'FAIL'}**; coverage **{audit['coverage']:.2%}**.",
         f"- Total execution: **{summary['total_execution_seconds']:.3f} s**; model load: **{summary['model_load_seconds']:.3f} s**.",
-        f"- Processing/replay wall time: **{summary['elapsed_seconds']:.3f} s**; original event span: **{summary['logical_span_seconds']:.3f} s**.",
+        f"- Processing/replay wall time: **{summary['elapsed_seconds']:.3f} s**; scheduled span: **{summary['logical_span_seconds']:.3f} s**; original span: **{summary.get('original_span_seconds', summary['logical_span_seconds']):.3f} s**.",
         f"- Evaluation throughput: **{audit['input_flows'] / summary['elapsed_seconds']:.3f} flow/wall-second** (includes real idle waits in replay).",
         f"- Queue capacity / peak: **{summary['queue_capacity']} / {summary['queue_peak_observed']}**.",
         f"- Alerts: **{audit['flagged']}**; alert rate **{audit['flagged_rate']:.2%}**." if audit['flagged_rate'] is not None else '- No scores.',
@@ -90,7 +90,8 @@ def report(folder, summary):
             lines.append('| ' + name + ' | ' + ' | '.join(f'{values[k]:.3f}' for k in ('mean','p50','p95','p99','max')) + ' |')
     lines += ['', 'Service includes validation/transform, model inference, output flush/fsync and checkpoint commit. '
               'Diagnostic CSV/report overhead is included in total wall time, excluded from per-flow service. '
-              'Event-to-durable-output latency includes queue wait and, for real replay, emission lateness.', '',
+              'Virtual-clock latency includes queue wait. HTTP server latency starts at server admission; '
+              'sender emission lag/HTTP ack are recorded separately in emissions.csv.', '',
               'Stream has no labels: alert rate is not FPR. ACC/F1/FPR/attack recall belong to the labelled account-split training evaluation.', '',
               'Missing timestamp: emit at the previous scheduled instant; preserve the raw missing value. '
               'Backward timestamp: clamp schedule to the previous instant and count it. No raw timestamp is rewritten.', '',
@@ -103,7 +104,7 @@ def report(folder, summary):
 
 def build_index(root):
     lines = ['# Pipeline results', '']
-    for name in ('output_clock_ao',):
+    for name in ('output_clock_ao', 'output_replay'):
         path = root / name / 'summary.json'
         if path.exists():
             result = json.loads(path.read_text(encoding='utf-8'))

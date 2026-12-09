@@ -1,0 +1,40 @@
+name: session-risk-demo
+
+x-runtime: &runtime
+  image: session-risk-pipeline:local
+  build:
+    context: .
+    dockerfile: pipeline/Dockerfile
+  init: true
+  volumes:
+    - ./evaluation:/output
+  restart: "no"
+
+services:
+  inference:
+    <<: *runtime
+    command: ["-m", "pipeline.src.http_server", "--host", "0.0.0.0", "--port", "8080", "--output-dir", "/output/output_replay", "--queue-size", "${QUEUE_SIZE:-1024}"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      start_period: 15s
+      retries: 30
+    stop_grace_period: 30s
+
+  replay:
+    <<: *runtime
+    depends_on:
+      inference:
+        condition: service_healthy
+    command: ["-m", "pipeline.test.http_replay", "--endpoint", "http://inference:8080", "--input", "data/stream_sessions.csv", "--count", "${REPLAY_COUNT:-100}", "--gap-cap-seconds", "${GAP_CAP_SECONDS:-0.1}", "--output-root", "/output"]
+
+  tests:
+    <<: *runtime
+    profiles: ["tools"]
+    command: ["-m", "pipeline.test.run_tests", "--output-root", "/output"]
+
+  clock:
+    <<: *runtime
+    profiles: ["tools"]
+    command: ["-m", "pipeline.test.evaluate", "--mode", "clock", "--output-root", "/output"]

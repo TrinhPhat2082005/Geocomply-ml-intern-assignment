@@ -24,8 +24,8 @@ def main(argv=None):
     ignored = shutil.ignore_patterns('__pycache__', '*.pyc', '.ipynb_checkpoints')
     for name in ('pipeline/src','pipeline/test','utils','training/checkpoint_4_pipeline'):
         shutil.copytree(root/name, export/name, ignore=ignored)
-    files = ('pipeline/config.json','pipeline/README.md','requirements.txt',
-             'Makefile','README.md','tests/test_filter.py',
+    files = ('pipeline/config.json','pipeline/Dockerfile','pipeline/README.md','requirements.txt',
+             'Makefile','docker.yml','.dockerignore','README.md','tests/test_filter.py',
              'data/stream_sessions.csv','data/sessions_train.csv','evaluation/README.md')
     for name in files:
         target = export/name
@@ -42,7 +42,7 @@ def main(argv=None):
     environment.pop('PIPELINE_OUTPUT_DIR', None)
     environment['PYTHONPATH'] = os.pathsep.join(dependency_paths)
     commands = ([sys.executable,'-m','pipeline.test.run_tests'],
-                [sys.executable,'-m','pipeline.test.run_tests'])
+                [sys.executable,'-m','pipeline.test.demo','--count','20','--gap-cap-seconds','0.02'])
     steps = []
     for index, command in enumerate(commands, start=1):
         started = time.perf_counter()

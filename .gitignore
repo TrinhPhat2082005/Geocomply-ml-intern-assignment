@@ -18,3 +18,4 @@ pipeline/artifacts/archive/
 pipeline/artifacts/validation.json
 evaluation/run_*/
 evaluation/http_*/
+evaluation/http_server.log
