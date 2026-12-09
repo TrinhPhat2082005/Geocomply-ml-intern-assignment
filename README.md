@@ -211,6 +211,10 @@ python -m pipeline.test.evaluate --mode clock
 
 Các lệnh Python lưu output tại **cùng các đường dẫn `evaluation/` như Docker**. HTTP demo tự mở hai process cục bộ rồi dừng server khi xong. Trong môi trường Python đã activate, `make test`, `make replay`, `make clock` tương ứng ba lệnh cuối.
 
+## Assumptions
+
+Các con số và quyết định trong repository đều dựa trên khảo sát dữ liệu thực tế, không chọn tùy ý. Những tỷ lệ và mốc thời gian liên quan đến vận hành stream, chẳng hạn khoảng cách thời gian giữa hai flow liên tiếp (gap time), được xem là hợp lý dựa trên số liệu tính trực tiếp từ `stream_sessions.csv`. Còn các quyết định về xử lý feature và cách chia dữ liệu để đánh giá model đều xuất phát từ khảo sát `sessions_train.csv`, trình bày trong [preprocess/feature_engineering.ipynb](preprocess/feature_engineering.ipynb) và [training/data_exploration.ipynb](training/data_exploration.ipynb).
+
 ## Pipeline
 
 ```text
