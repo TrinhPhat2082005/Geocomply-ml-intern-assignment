@@ -97,10 +97,13 @@ def report(folder, summary):
               'Missing timestamp: emit at the previous scheduled instant; preserve the raw missing value. '
               'Backward timestamp: clamp schedule to the previous instant and count it. No raw timestamp is rewritten.', '',
               summary.get('clock_limitations', 'Real timestamps at speed 1; OS wake-up and producer scheduling are measured, not assumed exact.'), '',
-              'This is a local single-process file replay. It does not certify a production SLA or performance at 100x arrival rate. '
+              ('This evaluation uses HTTP between independent sender and inference processes. ' if summary['clock'] == 'http'
+               else 'This evaluation simulates a single-worker schedule while measuring real service time. ')
+              + 'It does not certify a production SLA or performance at 100x arrival rate. '
               'A deployment at higher load needs burst/load measurement, disk capacity/rotation, durable ingress and worker scaling.', '',
               'Detailed files: `summary.json`, `audit.json`, `timings.csv`, `scores.jsonl`, `errors.jsonl`, `checkpoint.json`.']
-    (folder / 'REPORT.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (folder / 'RESULT.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (folder / 'REPORT.md').unlink(missing_ok=True)
 
 
 def build_index(root):
@@ -110,13 +113,14 @@ def build_index(root):
         if path.exists():
             result = json.loads(path.read_text(encoding='utf-8'))
             lines += [f"- {name}: {result['records']} flows, {result['scored']} scores, {result['errors']} errors.",
-                      f"- Total execution: {result['total_execution_seconds']:.3f}s; see {name}/REPORT.md."]
+                      f"- Total execution: {result['total_execution_seconds']:.3f}s; see {name}/RESULT.md."]
     tests = root / 'test_report.json'
     if tests.exists():
         result = json.loads(tests.read_text(encoding='utf-8'))
         lines += [f"- Regression tests: {result['tests']}; passed={result['passed']}."]
     lines += ['', 'See README.md for definitions. Stream is unlabelled; alert rate is not FPR.']
-    (root / 'RESULTS.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+    (root / 'RESULT.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+    (root / 'RESULTS.md').unlink(missing_ok=True)
 
 
 def print_completion(summary, output_root, output_name):
@@ -134,7 +138,7 @@ def print_completion(summary, output_root, output_name):
     host_root = os.getenv('PIPELINE_HOST_OUTPUT_ROOT')
     folder = Path(host_root or output_root) / output_name
     print('Results on host (relative to repository root):' if host_root else 'Results:', flush=True)
-    for label, name in [('Report', 'REPORT.md'), ('Scores', 'scores.jsonl'), ('Timing', 'timings.csv')]:
+    for label, name in [('Result', 'RESULT.md'), ('Scores', 'scores.jsonl'), ('Timing', 'timings.csv')]:
         print(f'  {label}: {(folder / name).as_posix()}', flush=True)
     if summary['errors'] or not audit['passed']:
         print(f"  Errors: {(folder / 'errors.jsonl').as_posix()}", flush=True)

@@ -105,7 +105,7 @@ Terminal sẽ in thông báo hoàn tất và đường dẫn trên host:
 ```text
 Done! HTTP replay completed; audit PASS. 100/100 flows scored; 0 errors.
 Results on host (relative to repository root):
-  Report: evaluation/output_replay/REPORT.md
+  Result: evaluation/output_replay/RESULT.md
   Scores: evaluation/output_replay/scores.jsonl
   Timing: evaluation/output_replay/timings.csv
 ```
@@ -114,13 +114,13 @@ Sau khi lệnh kết thúc, mở các file này trên host:
 
 | Muốn xem gì? | File cần mở |
 | --- | --- |
-| Kết quả chung, tổng thời gian, latency từng bước | **`evaluation/output_replay/REPORT.md`** |
+| Kết quả chung, tổng thời gian, latency từng bước | **`evaluation/output_replay/RESULT.md`** |
 | Score và prediction của từng session | `evaluation/output_replay/scores.jsonl` |
 | Từng flow mất bao lâu | `evaluation/output_replay/timings.csv` |
 | Flow nào không chấm được và nguyên nhân | `evaluation/output_replay/errors.jsonl` |
 | Kiểm tra thiếu/trùng, đúng ID/score/ngưỡng | `evaluation/output_replay/audit.json` |
 
-`errors.jsonl` rỗng là bình thường khi không có lỗi. File `summary.json` cùng thư mục chứa số liệu máy đọc được. Hãy bắt đầu bằng **REPORT.md** nếu chỉ muốn xem pipeline xử lý ra sao.
+`errors.jsonl` rỗng là bình thường khi không có lỗi. File `summary.json` cùng thư mục chứa số liệu máy đọc được. Hãy bắt đầu bằng **RESULT.md** nếu chỉ muốn xem pipeline xử lý ra sao.
 
 ### 5. Chạy clock ảo — toàn bộ 4.430 flow
 
@@ -130,7 +130,7 @@ docker compose -f docker.yml run --rm clock
 
 Bước này chấm toàn bộ stream bằng RF thật và bỏ qua các khoảng nhàn rỗi trên timeline mô phỏng. Không phải đợi gần 60 ngày theo thời gian dữ liệu. Lệnh có thể mất vài phút; terminal in tiến độ mỗi 500 flow.
 
-Kết quả mong đợi: **4.430 score, 0 lỗi, audit pass**. Mở **`evaluation/output_clock_ao/REPORT.md`** trên host. Score, timing từng flow, lỗi, summary và audit nằm cùng thư mục, với tên file tương tự bước 4.
+Kết quả mong đợi: **4.430 score, 0 lỗi, audit pass**. Mở **`evaluation/output_clock_ao/RESULT.md`** trên host. Score, timing từng flow, lỗi, summary và audit nằm cùng thư mục, với tên file tương tự bước 4.
 
 Khi xong, terminal cũng in `Done! Virtual clock completed` và các đường dẫn kết quả. Nếu có flow lỗi hoặc audit không qua, thông báo sẽ ghi rõ trạng thái đó thay vì báo thành công toàn bộ.
 
@@ -138,20 +138,20 @@ Hai phép đánh giá ghi vào hai thư mục riêng, nên chạy clock không g
 
 ### 6. Xem tổng hợp và dọn container
 
-Sau các bước trên, mở **`evaluation/RESULTS.md`** để xem tổng hợp những phép đánh giá đã chạy. Các file nằm trong thư mục repository vừa clone trên máy bạn:
+Sau các bước trên, mở **`evaluation/RESULT.md`** để xem tổng hợp những phép đánh giá đã chạy. Các file nằm trong thư mục repository vừa clone trên máy bạn:
 
 ```text
 evaluation/
-├── RESULTS.md
+├── RESULT.md
 ├── test_report.json
 ├── output_replay/
-│   ├── REPORT.md
+│   ├── RESULT.md
 │   ├── scores.jsonl
 │   ├── timings.csv
 │   ├── audit.json
 │   └── ...
 └── output_clock_ao/
-    ├── REPORT.md
+    ├── RESULT.md
     ├── scores.jsonl
     ├── timings.csv
     ├── audit.json

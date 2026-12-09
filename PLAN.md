@@ -242,7 +242,7 @@ RF simple 300 cây refit full train và threshold **0,6216410227796889** trong `
 
 Clock ảo bao phủ 4.430/4.430 flow, 0 lỗi, không thiếu/trùng; 219 cảnh báo không phải FPR vì stream chưa có nhãn. Queue peak 1/1.024; tổng lệnh 361,96 s, service mean 81,19 ms/flow, end-to-end P95 138,58 ms trên máy phát triển. Timestamp thiếu phát tại lịch trước, giữ raw thiếu; timestamp đi lùi clamp lịch và đếm riêng. Mô phỏng này không chứng minh scheduling OS hoặc bảo đảm tải production.
 
-Output được tạo trong `evaluation/output_clock_ao/`: scores/errors JSONL, checkpoint, timing từng flow, summary, audit và REPORT.md. `evaluation/test_report.json` lưu các ca kiểm tra; `evaluation/RESULTS.md` tổng hợp kết quả. Các file runtime không push vào Git.
+Output được tạo trong `evaluation/output_clock_ao/`: scores/errors JSONL, checkpoint, timing từng flow, summary, audit và RESULT.md. `evaluation/test_report.json` lưu các ca kiểm tra; `evaluation/RESULT.md` tổng hợp kết quả. Các file runtime không push vào Git.
 
 Đã kiểm chứng virtualenv mới cài requirements, pip check, regression tests và bản export thư mục riêng. Một process ghi mỗi bộ output, source không thay đổi khi resume. Queue RAM chưa phải durable ingress. 100× tải cần đo burst/disk/capacity; production cần durable source, worker/partition phù hợp, monitoring, retention, version/rollback và theo dõi drift.
 

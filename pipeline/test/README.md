@@ -55,7 +55,7 @@ Output mặc định: **`evaluation/output_clock_ao/`**. Đổi vị trí hoặc
 python -m pipeline.test.evaluate --mode clock --queue-size 1024 --output-root evaluation/run_02
 ```
 
-Lệnh trên tạo `evaluation/run_02/output_clock_ao/`. CLI in tiến độ mỗi 500 flow. `REPORT.md` là điểm bắt đầu để đọc kết quả; `timings.csv` chứa từng flow.
+Lệnh trên tạo `evaluation/run_02/output_clock_ao/`. CLI in tiến độ mỗi 500 flow. `RESULT.md` là điểm bắt đầu để đọc kết quả; `timings.csv` chứa từng flow.
 
 ## HTTP replay
 
@@ -160,31 +160,65 @@ HTTP body sai giao thức trả 400 và chưa tính là session đã nhận. D�
 
 ## Output và cách đọc kết quả
 
-Đường dẫn dưới đây tính từ gốc repo. Sau khi chạy, bắt đầu bằng **`evaluation/RESULTS.md`**, rồi mở REPORT của chế độ cần xem.
+Tất cả đường dẫn tính từ gốc repository vừa clone. HTTP replay có **12 file** trong `evaluation/output_replay/`; clock ảo có **7 file** trong `evaluation/output_clock_ao/`. Không cần đọc hết để biết pipeline chạy ra sao.
 
-Sau khi ghi báo cáo, CLI in trạng thái hoàn tất và đường dẫn `REPORT.md`, `scores.jsonl`, `timings.csv`. Compose đặt `PIPELINE_HOST_OUTPUT_ROOT=./evaluation` để thông báo chỉ đúng đường dẫn trên host thay cho `/output` trong container. `Done!` chỉ xuất hiện khi audit qua và không có flow lỗi; các trường hợp còn lại in `Completed with errors` hoặc `FAILED`.
+### Bắt đầu từ đâu?
 
-| File trong thư mục của mỗi chế độ | Nội dung |
-| --- | --- |
-| `REPORT.md` | Kết quả tổng, coverage, tổng thời gian, queue peak, mean/P50/P95/P99/max từng bước. |
-| `summary.json` | Cùng số liệu ở dạng máy đọc được; clock có thông tin môi trường, HTTP có tách client/server. |
-| `audit.json` | Kiểm đủ record, không thiếu/trùng, đúng session/score/threshold/schema và giữ raw flow lỗi. |
-| `scores.jsonl` | Mỗi dòng là một session đã chấm: score, prediction, missing metadata, model version và vị trí nguồn. |
-| `errors.jsonl` | Raw flow không được chấm, type_error, stage và nguyên nhân. Không có lỗi thì file rỗng. |
-| `timings.csv` | Thời gian từng flow, gồm transform, RF, sink, queue wait và hoàn tất. |
-| `checkpoint.json` | Tiến độ output đã được ghi, không phải weights RF. |
+1. Mở **`evaluation/RESULT.md`** để biết những phép đánh giá đã chạy và tình trạng test.
+2. Mở **`evaluation/output_replay/RESULT.md`** hoặc **`evaluation/output_clock_ao/RESULT.md`** để xem kết quả và thời gian của một chế độ.
+3. Mở **`scores.jsonl`** cùng thư mục để xem score thật từng flow; kiểm tra **`errors.jsonl`** nếu có flow lỗi.
 
-Các file riêng của **`evaluation/output_replay/`**:
+Đối với người đọc kết quả, ba file chính là **RESULT.md, scores.jsonl và errors.jsonl**. Các file còn lại phục vụ đo chi tiết, kiểm chứng, tái hiện lịch hoặc điều phối giữa các thành phần. Chúng không phải 12 bộ dự đoán khác nhau.
 
-| File | Nội dung |
-| --- | --- |
-| `replay_segment.csv` | Bản sao raw 100 dòng được chọn. |
-| `selection.json` | Vị trí nguồn, hash, lịch/span gốc và demo, số gap bị cap. |
-| `emissions.csv` | Lịch/thực tế gửi, original source sequence, emission lag, HTTP ACK và trạng thái admission. |
-| `server_summary.json` | Tổng hợp từ inference, model load và latency server. |
-| `client_summary.json` | Số flow gửi, thời gian phía client, trạng thái hoàn tất và audit. |
+Sau khi lưu kết quả, CLI in đường dẫn RESULT/score/timing. Compose đặt `PIPELINE_HOST_OUTPUT_ROOT=./evaluation` để chỉ đúng đường dẫn trên host thay cho `/output` trong container. `Done!` chỉ xuất hiện khi audit qua và không có flow lỗi; các trường hợp còn lại in `Completed with errors` hoặc `FAILED`.
 
-Trong Docker, inference là writer duy nhất của score/errors/timings; sender ghi selection và báo cáo cuối sau khi server complete. Bind mount giữ output trên host sau `docker compose down`. Runtime output không commit vào Git; chạy lại ghi lại thư mục của chế độ đó.
+### Các file ở ngay trong evaluation/
+
+| File | Ai tạo? | Ý nghĩa và khi nào đọc |
+| --- | --- | --- |
+| **`RESULT.md`** | `build_index()` sau test/đánh giá. | Mục lục kết quả: số flow, số score/lỗi, tổng thời gian từng chế độ đã chạy và trạng thái regression tests. Đọc đầu tiên để chọn báo cáo chi tiết; không chứa lại toàn bộ score. |
+| `test_report.json` | `pipeline.test.run_tests`. | Kết quả **34 ca kiểm thử code**: tên từng test, pass/fail, lỗi, skip và thời gian suite. Đọc khi muốn biết test nào thất bại. Đây không phải metric của 100/4.430 flow và không phải độ chính xác model. |
+| `README.md` | Tài liệu được viết và commit trong repository. | Chỉ dẫn tới hướng dẫn chạy và tài liệu này. Không phải output do code sinh. |
+
+Nếu dùng Python local demo, `evaluation/http_server.log` ghi stdout/stderr của server con để chẩn đoán lỗi khởi động hoặc xử lý. Khi chạy Compose, log của hai service hiển thị trên terminal thay vì file này.
+
+### Bảy file chung của cả hai chế độ
+
+Mỗi chế độ có thư mục riêng. Ví dụ tên `scores.jsonl` bên dưới tương ứng `evaluation/output_replay/scores.jsonl` hoặc `evaluation/output_clock_ao/scores.jsonl`.
+
+| File | Được tạo như thế nào? | Ý nghĩa và khi nào cần xem |
+| --- | --- | --- |
+| **`RESULT.md`** | Hàm `report()` ghi sau khi có summary và audit. | **Báo cáo cho người đọc:** số input/score/lỗi, audit pass/fail, coverage, tổng thời gian, load model, queue peak và mean/P50/P95/P99/max các bước. Đây là file chính để trình bày kết quả pipeline. |
+| **`scores.jsonl`** | Sink ghi từng flow chấm được; mỗi dòng là một JSON object. | **Đầu ra dự đoán thật:** session_id, risk_score, prediction, data_missing, threshold/model version và vị trí nguồn. Mở để đối chiếu một session hoặc cho hệ thống khác đọc. Đây là output tối thiểu đề yêu cầu. |
+| **`errors.jsonl`** | Sink ghi khi một flow không được inference hoặc không thể chấm. | **Kho flow lỗi để điều tra/thử lại:** raw_flow, type_error, stage, nguyên nhân và sequence. `queue_full` là bị từ chối vì queue đầy; `Can_not_detect` là parse/validation/transform/model lỗi không phục hồi được. Score/prediction để null. File rỗng nghĩa lượt đó không có flow lỗi. |
+| `timings.csv` | Metrics ghi sau mỗi flow. | **Dữ liệu thời gian từng flow:** mốc nhận/bắt đầu/kết thúc, queue wait, transform, RF, sink, service và end-to-end. Đọc khi muốn biết flow nào chậm hoặc tự vẽ biểu đồ latency. RESULT.md chỉ tổng hợp phân vị từ các phép đo, không liệt kê từng flow. |
+| `summary.json` | Evaluator tổng hợp kết quả của một chế độ. | **Số liệu máy đọc được** để tạo RESULT.md và báo cáo tổng hợp: counters, latency, queue, model/threshold và thông tin lượt chạy. Clock có runtime/package/hash; HTTP có selection và các mốc client/server. Dùng để xử lý số liệu bằng code, không cần đọc nếu chỉ xem kết luận. |
+| `audit.json` | `audit_outputs()` đối chiếu nguồn với score/errors. | **Kiểm chứng output:** có thiếu/trùng flow không, ID có khớp không, score có trong [0,1], prediction có đúng threshold và raw flow lỗi có được giữ không. `passed=true` nghĩa các phép kiểm tra đó qua; vẫn phải nhìn `scored`, `errors`, `scoring_coverage` để biết bao nhiêu flow thực sự có score. |
+| `checkpoint.json` | Sink cập nhật sau khi output được ghi/flush/fsync. | **Trạng thái tiến độ:** prefix sequence hoàn tất, offset/line nguồn, số byte output đã commit, counters và các khoảng hoàn tất sau flow chưa xong. Dùng cho resume file và tránh bỏ sót/trùng khi kết quả ghi khác thứ tự. HTTP chỉ lưu trạng thái run, chưa khôi phục queue qua crash. Đây không phải model checkpoint và không dùng để train/nạp RF. |
+
+### Năm file thêm của HTTP replay
+
+Chỉ nằm trong **`evaluation/output_replay/`**. Các file này giải thích nguồn gửi, lịch demo và việc hai process phối hợp ra sao.
+
+| File | Ai ghi / lúc nào? | Ý nghĩa và khi nào cần xem |
+| --- | --- | --- |
+| `replay_segment.csv` | Replay ghi trước khi gửi flow. | **Đoạn raw CSV đã chọn**, mặc định 100 dòng liên tiếp. Giữ nguyên giá trị, timestamp và thứ tự; sequence của demo đếm lại từ 1. Sender dùng file này làm nguồn đối chiếu cho audit cuối. Đọc khi muốn biết chính xác demo đã chấm những session nào. |
+| `selection.json` | Replay ghi khi chọn đoạn và tạo lịch. | **Giải thích vì sao đoạn đó được chọn và gửi lúc nào:** vị trí bắt đầu/kết thúc trong nguồn, SHA-256, span gốc/demo, gap cap, số gap bị cap, original_due_s và demo_due_s. Đọc để kiểm chứng raw timestamp không bị sửa và lịch demo đã nén bao nhiêu. |
+| `emissions.csv` | Replay ghi sau mỗi lần gửi/nhận ACK. | **Timing phía gửi**, gồm sequence demo, original_source_sequence, session_id, lịch gửi/thời điểm gửi thật, emission_lag_ms, http_ack_ms và admission_status. Đọc khi kiểm tra HTTP hoặc sai lệch lịch phát. ACK báo nhận vào RAM/lưu lỗi, không phải RF đã chấm xong. |
+| `server_summary.json` | Inference ghi khi input đã kết thúc và mọi flow đã commit. | **Kết quả riêng phía server:** counters, queue peak, thời gian load RF, latency server và run ID. Đây còn là file trao đổi: sender đọc nó từ shared volume để tạo summary/RESULT cuối. Không xóa khi demo đang chạy. Sau khi xong, dùng khi cần tách thời gian server khỏi thời gian client. |
+| `client_summary.json` | Replay ghi sau khi server complete và audit xong. | **Kết quả riêng phía client:** số flow gửi, thời gian gửi/tổng client, cap và span demo/gốc, trạng thái server cuối và audit_passed. Đọc khi kiểm tra liệu nguồn đã gửi đủ và có đợi worker hoàn tất chưa. Nội dung tóm tắt hơn summary.json của toàn lượt HTTP. |
+
+### Những file nào cần giữ?
+
+- **Xem và trình bày:** RESULT.md, scores.jsonl, errors.jsonl là ba file chính.
+- **Phân tích hiệu năng:** thêm timings.csv; HTTP thêm emissions.csv để tách phía gửi và phía nhận.
+- **Kiểm chứng/tái lập:** summary.json, audit.json, replay_segment.csv, selection.json, client_summary.json và server_summary.json lưu bằng chứng và hỗ trợ code tạo báo cáo.
+- **Trạng thái chạy:** checkpoint.json phục vụ sink/resume theo phạm vi hỗ trợ. Model có sẵn để không train lại nằm riêng tại `training/checkpoint_4_pipeline/`.
+
+Hiện code vẫn tạo đủ các file kể trên. Inference là writer duy nhất của score/errors/timings; sender ghi selection và báo cáo cuối sau khi server complete. Một số file được code đọc trong lúc đánh giá nên không xóa giữa lượt chạy. Bind mount giữ output trên host sau `docker compose down`; runtime output không commit vào Git và chạy lại sẽ ghi lại thư mục của chế độ đó.
+
+**Tên báo cáo:** bản mới thống nhất `RESULT.md` cho báo cáo tổng hợp ở evaluation/ và báo cáo trong mỗi output folder. Khi tạo kết quả mới, code thay thế báo cáo sinh tự động tên cũ `REPORT.md`/`RESULTS.md`; không cần giữ thêm một bản trùng tên cũ. Các README.md được viết sẵn vẫn giữ nguyên tên.
+
 
 ### Schema score
 
