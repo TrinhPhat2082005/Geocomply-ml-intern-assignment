@@ -40,6 +40,30 @@ Geocomply-ml-intern-assignment/
 └── README.md                              # Hướng dẫn chung
 ```
 
+## Pipeline
+
+```text
+                                                               +----------------+
+                                                               | Model artifact |
+                                                               | (load once)    |
+                                                               +----------------+
+                                                                        |
+                                                                        v
++----------------+   +----------------+   +----------------+   +----------------+   +----------------+
+| Session in     |-->| Bounded queue  |-->| Features       |-->| RF model       |-->| Sink           |
+| (file / HTTP)  |   | (RAM, 1024)    |   | 67, defaults   |   | score + label  |   | fsync + ckpt   |
++----------------+   +----------------+   +----------------+   +----------------+   +----------------+
+                              | full               | unrecoverable                           |
+                              v                    v                                         v
+                        +----------------------------------+                           scores.jsonl
+                        | errors.jsonl                     |
+                        +----------------------------------+
+```
+
+Một worker giữ RF trong bộ nhớ và xử lý ngay từng flow qua queue giới hạn. Flow không vào được queue được lưu riêng với `type_error=queue_full`; flow lỗi không phục hồi được dùng `Can_not_detect`. Các flow khác tiếp tục được xử lý. Model/config/nguồn hoặc nơi lưu trữ lỗi nghiêm trọng được báo thành lỗi vận hành.
+
+Chỉ dẫn về khái niệm clock ảo, ý tưởng HTTP replay, thuật toán lên lịch, cơ chế retry, danh sách output, schema và cách đọc timing nằm trong **[pipeline/test/README.md](pipeline/test/README.md)**.
+
 ## How to Run
 
 Hướng dẫn dưới đây chạy bằng **Docker Compose**, từ lúc clone đến khi có file kết quả trên máy. Model RF đã nằm trong repository tại `training/checkpoint_4_pipeline/`; các lệnh này nạp model có sẵn, không train lại.
@@ -231,30 +255,6 @@ Số liệu đo bằng Docker trên WSL2 nên thời gian sẽ khác theo máy. 
 ## Assumptions
 
 Các con số và quyết định trong repository đều dựa trên khảo sát dữ liệu thực tế, không chọn tùy ý. Những tỷ lệ và mốc thời gian liên quan đến vận hành stream, chẳng hạn khoảng cách thời gian giữa hai flow liên tiếp (gap time), được xem là hợp lý dựa trên số liệu tính trực tiếp từ `stream_sessions.csv`. Còn các quyết định về xử lý feature và cách chia dữ liệu để đánh giá model đều xuất phát từ khảo sát `sessions_train.csv`, trình bày trong [preprocess/feature_engineering.ipynb](preprocess/feature_engineering.ipynb) và [training/data_exploration.ipynb](training/data_exploration.ipynb).
-
-## Pipeline
-
-```text
-                                                               +----------------+
-                                                               | Model artifact |
-                                                               | (load once)    |
-                                                               +----------------+
-                                                                        |
-                                                                        v
-+----------------+   +----------------+   +----------------+   +----------------+   +----------------+
-| Session in     |-->| Bounded queue  |-->| Features       |-->| RF model       |-->| Sink           |
-| (file / HTTP)  |   | (RAM, 1024)    |   | 67, defaults   |   | score + label  |   | fsync + ckpt   |
-+----------------+   +----------------+   +----------------+   +----------------+   +----------------+
-                              | full               | unrecoverable                           |
-                              v                    v                                         v
-                        +----------------------------------+                           scores.jsonl
-                        | errors.jsonl                     |
-                        +----------------------------------+
-```
-
-Một worker giữ RF trong bộ nhớ và xử lý ngay từng flow qua queue giới hạn. Flow không vào được queue được lưu riêng với `type_error=queue_full`; flow lỗi không phục hồi được dùng `Can_not_detect`. Các flow khác tiếp tục được xử lý. Model/config/nguồn hoặc nơi lưu trữ lỗi nghiêm trọng được báo thành lỗi vận hành.
-
-Chỉ dẫn về khái niệm clock ảo, ý tưởng HTTP replay, thuật toán lên lịch, cơ chế retry, danh sách output, schema và cách đọc timing nằm trong **[pipeline/test/README.md](pipeline/test/README.md)**.
 
 ## Model và đánh giá
 
