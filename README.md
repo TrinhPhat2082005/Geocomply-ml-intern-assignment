@@ -211,6 +211,23 @@ python -m pipeline.test.evaluate --mode clock
 
 Các lệnh Python lưu output tại **cùng các đường dẫn `evaluation/` như Docker**. HTTP demo tự mở hai process cục bộ rồi dừng server khi xong. Trong môi trường Python đã activate, `make test`, `make replay`, `make clock` tương ứng ba lệnh cuối.
 
+## Kết quả chạy
+
+Kết quả từ lượt chạy theo đúng hướng dẫn ở trên, để đối chiếu khi chạy lại:
+
+| | Clock ảo — toàn stream | HTTP replay — demo 100 flow |
+| --- | ---: | ---: |
+| Flow có score / lỗi | 4.430 / 0 | 100 / 0 |
+| Audit (đủ, không trùng, đúng ID/score/ngưỡng) | PASS | PASS |
+| Flow dùng giá trị mặc định cho ít nhất một feature | 499 | 9 |
+| Session bị cảnh báo (score ≥ ngưỡng) | 219 (4,9%) | 4 |
+| Thời gian xử lý một flow, mean / P95 | 124 / 141 ms | 130 / 142 ms |
+| Latency end-to-end P95 | 141 ms | 3.039 ms |
+| Queue peak / capacity | 1 / 1.024 | 24 / 1.024 |
+| Tổng thời gian lệnh | 555 s | 13,2 s |
+
+Số liệu đo bằng Docker trên WSL2 nên thời gian sẽ khác theo máy. Ở HTTP demo, khoảng cách giữa các flow bị nén còn 0,1 s, ngắn hơn thời gian xử lý khoảng 130 ms, nên flow đến nhanh hơn worker xử lý: queue tăng tới 24 và latency end-to-end lên khoảng 3 s, nhưng không flow nào bị mất. Đây là tình huống consumer không theo kịp được kiểm chứng thực tế. Stream không có nhãn nên 219 cảnh báo không phải tỷ lệ báo nhầm.
+
 ## Assumptions
 
 Các con số và quyết định trong repository đều dựa trên khảo sát dữ liệu thực tế, không chọn tùy ý. Những tỷ lệ và mốc thời gian liên quan đến vận hành stream, chẳng hạn khoảng cách thời gian giữa hai flow liên tiếp (gap time), được xem là hợp lý dựa trên số liệu tính trực tiếp từ `stream_sessions.csv`. Còn các quyết định về xử lý feature và cách chia dữ liệu để đánh giá model đều xuất phát từ khảo sát `sessions_train.csv`, trình bày trong [preprocess/feature_engineering.ipynb](preprocess/feature_engineering.ipynb) và [training/data_exploration.ipynb](training/data_exploration.ipynb).
